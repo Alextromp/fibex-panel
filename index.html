@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Campaña Fibex</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #0033a0, #0066cc);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .header h1 span {
+            color: #ffcc00;
+        }
+
+        .header .stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .header .stats div {
+            text-align: center;
+        }
+
+        .header .stats .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffcc00;
+        }
+
+        .header .stats .label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* FILTROS */
+        .filters {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filters input, .filters select {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .filters input:focus, .filters select:focus {
+            border-color: #0066cc;
+            outline: none;
+        }
+
+        .filters .btn-filter {
+            background: #0033a0;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .filters .btn-filter:hover {
+            background: #002277;
+        }
+
+        .filters .btn-export {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .filters .btn-export:hover {
+            background: #219a52;
+        }
+
+        /* TABLA */
+        .table-wrapper {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow-x: auto;
+            max-height: 550px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead {
+            background: #0033a0;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        thead th {
+            padding: 14px 16px;
+            text-align: left;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #eef0f2;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f7f9fc;
+        }
+
+        tbody td {
+            padding: 12px 16px;
+            vertical-align: middle;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-sin {
+            background: #ff4444;
+            color: white;
+        }
+
+        .badge-netuno {
+            background: #ff8800;
+            color: white;
+        }
+
+        .badge-tecnoven {
+            background: #9b59b6;
+            color: white;
+        }
+
+        .badge-teranet {
+            background: #1abc9c;
+            color: white;
+        }
+
+        .badge-cantv {
+            background: #3498db;
+            color: white;
+        }
+
+        .badge-aceptado {
+            background: #27ae60;
+            color: white;
+        }
+
+        .badge-pendiente {
+            background: #95a5a6;
+            color: white;
+        }
+
+        /* BOTONES DE ACCIÓN */
+        .actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .actions button {
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-wsp {
+            background: #25D366;
+            color: white;
+        }
+        .btn-wsp:hover { background: #1da851; }
+
+        .btn-sms {
+            background: #f39c12;
+            color: white;
+        }
+        .btn-sms:hover { background: #d68910; }
+
+        .btn-email {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-email:hover { background: #c0392b; }
+
+        .btn-llamar {
+            background: #2ecc71;
+            color: white;
+        }
+        .btn-llamar:hover { background: #27ae60; }
+
+        .btn-aceptar {
+            background: #0033a0;
+            color: white;
+        }
+        .btn-aceptar:hover { background: #002277; }
+
+        .checkbox-custom {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #0033a0;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 25px;
+            background: white;
+            border-top: 1px solid #eef0f2;
+            border-radius: 0 0 12px 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pagination .info {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .pagination .pages {
+            display: flex;
+            gap: 6px;
+        }
+
+        .pagination .pages button {
+            padding: 8px 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .pagination .pages button.active {
+            background: #0033a0;
+            color: white;
+            border-color: #0033a0;
+        }
+
+        .pagination .pages button:hover:not(.active) {
+            background: #f0f0f0;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #27ae60;
+            color: white;
+            padding: 16px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 999;
+            animation: slideUp 0.3s ease;
+        }
+
+        .toast.error {
+            background: #e74c3c;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .header { flex-direction: column; text-align: center; gap: 15px; }
+            .header .stats { justify-content: center; }
+            .filters { flex-direction: column; }
+            .filters input, .filters select { min-width: 100%; }
+            .actions { justify-content: center; }
+            table { font-size: 12px; }
+            thead th, tbody td { padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🚀 <span>Fibex</span> · Panel de Campaña</h1>
+        <div class="stats">
+            <div>
+                <div class="number" id="totalClientes">0</div>
+                <div class="label">Total Clientes</div>
+            </div>
+            <div>
+                <div class="number" id="sinServicio">0</div>
+                <div class="label">Sin Servicio</div>
+            </div>
+            <div>
+                <div class="number" id="aceptados">0</div>
+                <div class="label">Aceptaron Promo</div>
+            </div>
+            <div>
+                <div class="number" id="contactados">0</div>
+                <div class="label">Contactados</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre, teléfono o sector..." onkeyup="filterTable()">
+        <select id="filterServicio" onchange="filterTable()">
+            <option value="todos">Todos los servicios</option>
+            <option value="sin">Sin servicio</option>
+            <option value="netuno">Netuno / NEP UNO</option>
+            <option value="tecnoven">Tecnoven</option>
+            <option value="teranet">Teranet</option>
+            <option value="cantv">Cantv</option>
+            <option value="fibranet">Fibranet</option>
+            <option value="telecom">Telecom / Fonet</option>
+            <option value="cdm">CDM</option>
+            <option value="otro">Otros</option>
+        </select>
+        <select id="filterEstado" onchange="filterTable()">
+            <option value="todos">Todos los estados</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="aceptado">Aceptó promoción</option>
+            <option value="contactado">Contactado</option>
+        </select>
+        <button class="btn-filter" onclick="resetFilters()">🔄 Limpiar filtros</button>
+        <button class="btn-filter" style="background:#27ae60;" onclick="enviarMasivo()">📨 Enviar masivo</button>
+        <button class="btn-export" onclick="exportarAceptados()">📥 Exportar aceptados</button>
+    </div>
+
+    <!-- TABLA -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:30px;"><input type="checkbox" id="selectAll" onchange="toggleAllCheckboxes()" class="checkbox-custom"></th>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Teléfono</th>
+                    <th>Sector</th>
+                    <th>Servicio Actual</th>
+                    <th>Estado</th>
+                    <th style="min-width:220px;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaBody">
+                <!-- Los datos se cargan desde JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PAGINACIÓN -->
+    <div class="pagination">
+        <div class="info" id="paginacionInfo">Mostrando 0 de 0 clientes</div>
+        <div class="pages" id="paginacionBotones">
+            <button onclick="cambiarPagina(1)">1</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- TOAST NOTIFICACIÓN -->
+<div class="toast" id="toast">✅ Mensaje enviado correctamente</div>
+
+<script>
+    // ============================================================
+    // 1. DATOS DE CLIENTES (MUESTRA - 20 CLIENTES)
+    // En la versión final, aquí van los 380+ clientes completos
+    // ============================================================
+
+    const clientes = [
+        { id: 1, nombre: "Erica Hernández", telefono: "0414-4291906", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 2, nombre: "Rosalba González", telefono: "0414-4388970", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 3, nombre: "Marisol Hurvina", telefono: "0414-4295652", sector: "Valencey", servicio: "nec1", estado: "pendiente" },
+        { id: 4, nombre: "Mariana Lira", telefono: "0424-4047072", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 5, nombre: "Arelis Albes", telefono: "0414-4072340", sector: "Balencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 6, nombre: "Junior Samora", telefono: "0412-5008883", sector: "Balencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 7, nombre: "Yoanny Linares", telefono: "0412-1536420", sector: "Jarales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 8, nombre: "María Garce", telefono: "0412-8323940", sector: "Jarales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 9, nombre: "Alberto Velasquez", telefono: "0424-4759029", sector: "Valencey", servicio: "ne1", estado: "pendiente" },
+        { id: 10, nombre: "Waineh Mendes", telefono: "0424-4407599", sector: "Valencey", servicio: "n1", estado: "pendiente" },
+        { id: 11, nombre: "Mauri Arraez", telefono: "0414-5818337", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 12, nombre: "Enllerlis Hernández", telefono: "0412-4607021", sector: "Balencey", servicio: "ne1", estado: "pendiente" },
+        { id: 13, nombre: "Diana Hortis", telefono: "0424-4583235", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 14, nombre: "Fabiola Martines", telefono: "0412-6329288", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 15, nombre: "Nelis Guillén", telefono: "0414-4964665", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 16, nombre: "Ester Aaparcedo", telefono: "0424-4308931", sector: "Valencey", servicio: "texno Ben", estado: "pendiente" },
+        { id: 17, nombre: "José González", telefono: "0414-4829221", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 18, nombre: "Andrib Parra", telefono: "0412-0333773", sector: "Arales", servicio: "nep1", estado: "pendiente" },
+        { id: 19, nombre: "Marcela Peres", telefono: "0414-4080231", sector: "Arales", servicio: "ned1", estado: "pendiente" },
+        { id: 20, nombre: "José Espinosa", telefono: "0414-4121932", sector: "Arales", servicio: "fonex", estado: "pendiente" },
+        { id: 21, nombre: "Rómulo Caballero", telefono: "0412-4415877", sector: "Arales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 22, nombre: "Julia Rondon", telefono: "0424-4037797", sector: "Arales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 23, nombre: "Carlos Briceños", telefono: "0414-1595426", sector: "Arales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 24, nombre: "Cristal Castillo", telefono: "0412-4002444", sector: "Arales", servicio: "fubex", estado: "pendiente" },
+        { id: 25, nombre: "Liz Laya", telefono: "0424-4430625", sector: "Valencei", servicio: "Netuno", estado: "pendiente" }
+    ];
+
+    // ============================================================
+    // 2. VARIABLES GLOBALES
+    // ============================================================
+
+    let currentPage = 1;
+    const rowsPerPage = 10;
+    let filteredClientes = [...clientes];
+
+    // ============================================================
+    // 3. FUNCIONES PRINCIPALES
+    // ============================================================
+
+    function renderTable() {
+        const start = (currentPage - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+        const pageData = filteredClientes.slice(start, end);
+        const tbody = document.getElementById('tablaBody');
+
+        if (pageData.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:40px; color:#888;">No hay clientes que coincidan con los filtros</td></tr>`;
+        } else {
+            tbody.innerHTML = pageData.map((c, index) => {
+                const globalIndex = start + index + 1;
+                const badgeClass = getBadgeClass(c.servicio);
+                const estadoBadge = c.estado === 'aceptado' ? 'badge-aceptado' : 'badge-pendiente';
+                const estadoText = c.estado === 'aceptado' ? '✅ Aceptó' : '⏳ Pendiente';
+
+                return `
+                <tr>
+                    <td><input type="checkbox" class="checkbox-custom row-checkbox" data-id="${c.id}"></td>
+                    <td>${globalIndex}</td>
+                    <td><strong>${c.nombre}</strong></td>
+                    <td>${c.telefono}</td>
+                    <td>${c.sector}</td>
+                    <td><span class="badge ${badgeClass}">${c.servicio}</span></td>
+                    <td><span class="badge ${estadoBadge}">${estadoText}</span></td>
+                    <td>
+                        <div class="actions">
+                            <button class="btn-wsp" onclick="enviarWhatsApp(${c.id})" title="Enviar por WhatsApp">📱</button>
+                            <button class="btn-sms" onclick="enviarSMS(${c.id})" title="Enviar por SMS">✉️</button>
+                            <button class="btn-email" onclick="enviarEmail(${c.id})" title="Enviar por Correo">📧</button>
+                            <button class="btn-llamar" onclick="llamarCliente(${c.id})" title="Llamar">📞</button>
+                            <button class="btn-aceptar" onclick="marcarAceptado(${c.id})" title="Marcar como aceptó">✅</button>
+                        </div>
+                    </td>
+                </tr>
+            `}).join('');
+        }
+
+        updatePagination();
+        updateStats();
+    }
+
+    function getBadgeClass(servicio) {
+        const s = servicio.toLowerCase();
+        if (s.includes('sin') || s.includes('ninguno') || s.includes('no tiene') || s === '') return 'badge-sin';
+        if (s.includes('netuno') || s.includes('nep') || s.includes('net 1')) return 'badge-netuno';
+        if (s.includes('tecno') || s.includes('texno')) return 'badge-tecnoven';
+        if (s.includes('teranet') || s.includes('tera')) return 'badge-teranet';
+        if (s.includes('cantv') || s.includes('cante')) return 'badge-cantv';
+        return 'badge-pendiente';
+    }
+
+    function updatePagination() {
+        const total = filteredClientes.length;
+        const totalPages = Math.ceil(total / rowsPerPage);
+        const start = (currentPage - 1) * rowsPerPage + 1;
+        const end = Math.min(start + rowsPerPage - 1, total);
+
+        document.getElementById('paginacionInfo').textContent = `Mostrando ${total > 0 ? start : 0} - ${end} de ${total} clientes`;
+
+        const botones = document.getElementById('paginacionBotones');
+        botones.innerHTML = '';
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.textContent = i;
+            btn.className = i === currentPage ? 'active' : '';
+            btn.onclick = () => cambiarPagina(i);
+            botones.appendChild(btn);
+        }
+    }
+
+    function cambiarPagina(page) {
+        currentPage = page;
+        renderTable();
+    }
+
+    function updateStats() {
+        const total = clientes.length;
+        const sin = clientes.filter(c => c.servicio.toLowerCase().includes('sin') || c.servicio.toLowerCase().includes('ninguno') || c.servicio.toLowerCase().includes('no tiene') || c.servicio === '').length;
+        const aceptados = clientes.filter(c => c.estado === 'aceptado').length;
+        const contactados = clientes.filter(c => c.estado === 'contactado').length;
+
+        document.getElementById('totalClientes').textContent = total;
+        document.getElementById('sinServicio').textContent = sin;
+        document.getElementById('aceptados').textContent = aceptados;
+        document.getElementById('contactados').textContent = contactados;
+    }
+
+    function filterTable() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const servicio = document.getElementById('filterServicio').value;
+        const estado = document.getElementById('filterEstado').value;
+
+        filteredClientes = clientes.filter(c => {
+            const matchSearch = c.nombre.toLowerCase().includes(search) ||
+                               c.telefono.includes(search) ||
+                               c.sector.toLowerCase().includes(search);
+
+            let matchServicio = true;
+            if (servicio === 'sin') matchServicio = c.servicio.toLowerCase().includes('sin') || c.servicio.toLowerCase().includes('ninguno') || c.servicio.toLowerCase().includes('no tiene') || c.servicio === '';
+            else if (servicio === 'netuno') matchServicio = c.servicio.toLowerCase().includes('netuno') || c.servicio.toLowerCase().includes('nep');
+            else if (servicio === 'tecnoven') matchServicio = c.servicio.toLowerCase().includes('tecno') || c.servicio.toLowerCase().includes('texno');
+            else if (servicio === 'teranet') matchServicio = c.servicio.toLowerCase().includes('teranet') || c.servicio.toLowerCase().includes('tera');
+            else if (servicio === 'cantv') matchServicio = c.servicio.toLowerCase().includes('cantv') || c.servicio.toLowerCase().includes('cante');
+            else if (servicio === 'fibranet') matchServicio = c.servicio.toLowerCase().includes('fibranet') || c.servicio.toLowerCase().includes('fibra');
+            else if (servicio === 'telecom') matchServicio = c.servicio.toLowerCase().includes('telecom') || c.servicio.toLowerCase().includes('fonet') || c.servicio.toLowerCase().includes('fonex');
+            else if (servicio === 'cdm') matchServicio = c.servicio.toLowerCase().includes('cdm');
+            else if (servicio === 'otro') matchServicio = !c.servicio.toLowerCase().includes('sin') && !c.servicio.toLowerCase().includes('ninguno') && !c.servicio.toLowerCase().includes('no tiene') && c.servicio !== '' && !c.servicio.toLowerCase().includes('netuno') && !c.servicio.toLowerCase().includes('nep') && !c.servicio.toLowerCase().includes('tecno') && !c.servicio.toLowerCase().includes('texno') && !c.servicio.toLowerCase().includes('teranet') && !c.servicio.toLowerCase().includes('cantv') && !c.servicio.toLowerCase().includes('cante') && !c.servicio.toLowerCase().includes('fibranet') && !c.servicio.toLowerCase().includes('fibra') && !c.servicio.toLowerCase().includes('telecom') && !c.servicio.toLowerCase().includes('fonet') && !c.servicio.toLowerCase().includes('cdm');
+
+            let matchEstado = true;
+            if (estado === 'pendiente') matchEstado = c.estado === 'pendiente';
+            else if (estado === 'aceptado') matchEstado = c.estado === 'aceptado';
+            else if (estado === 'contactado') matchEstado = c.estado === 'contactado';
+
+            return matchSearch && matchServicio && matchEstado;
+        });
+
+        currentPage = 1;
+        renderTable();
+    }
+
+    function resetFilters() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('filterServicio').value = 'todos';
+        document.getElementById('filterEstado').value = 'todos';
+        filteredClientes = [...clientes];
+        currentPage = 1;
+        renderTable();
+        showToast('✅ Filtros limpiados');
+    }
+
+    function toggleAllCheckboxes() {
+        const selectAll = document.getElementById('selectAll');
+        const checkboxes = document.querySelectorAll('.row-checkbox');
+        checkboxes.forEach(cb => cb.checked = selectAll.checked);
+    }
+
+    // ============================================================
+    // 4. ACCIONES DE CLIENTE
+    // ============================================================
+
+    function getClienteById(id) {
+        return clientes.find(c => c.id === id);
+    }
+
+    function generarMensaje(cliente) {
+        const nombre = cliente.nombre.split(' ')[0];
+        const enlaceFormulario = `https://tusuario.github.io/fibex-formulario/?nombre=${encodeURIComponent(cliente.nombre)}&telefono=${encodeURIComponent(cliente.telefono)}&sector=${encodeURIComponent(cliente.sector)}&servicio=${encodeURIComponent(cliente.servicio)}`;
+
+        const mensaje = `¡*${nombre} llegó el momento de cambiar!*
+
+En el mes de papá y del mundial te ponemos a ganar.
+
+Con la factura de tu servicio de Internet actual te damos la bienvenida a lo grande.
+
+Activando uno de estos planes tendrás instalación *gratis* (ONT estándar + tu router) o 75% de descuento en nuestra full equipo (ONT con WiFi 6 Mesh lista para navegar).
+
+Además disfrutas del mes de papá y del mundial sin más nada que pagar.
+
+Y para demostrarte lo mucho que valoramos tu decisión de cambiar, Julio y Agosto te sale a la mitad.
+
+*¡Llegó tu momento de cambiar!*
+
+📶 *NUESTROS PLANES*
+
+XFULL: 1.5 GB → $55 + IVA | Club-Fibex Platino, Crédito $80, Asistencia Médica, 97 Canales
+FULL: 800~1 GB → $45 + IVA | Club-Fibex Oro, Doble velocidad 6 meses, Crédito $70, Asistencia Médica, 97 Canales
+FIBEX TELECOM: Internet + TV + Club-Fibex + Seguro RAC/CRV
+
+📍 Ubicación de la tienda:
+https://share.google/E6tdLCtQ8FOjMWg8i
+
+✅ *SÍ - Acepto la promoción*
+${enlaceFormulario}
+
+*¡Vente con nosotros!*
+
+Listos para darte la bienvenida...`;
+
+        return mensaje;
+    }
+
+    function enviarWhatsApp(id) {
+        const cliente = getClienteById(id);
+        if (!cliente) return;
+        const mensaje = generarMensaje(cliente);
+        const telefono = cliente.telefono.replace(/[^0-9+]/g, '');
+        const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+        window.open(url, '_blank');
+        cliente.estado = 'contactado';
+        renderTable();
+        showToast(`📱 Mensaje enviado a ${cliente.nombre}`);
+    }
+
+    function enviarSMS(id) {
+        const cliente = getClienteById(id);
+        if (!cliente) return;
+        const mensaje = generarMensaje(cliente).replace(/\*/g, '').replace(/_/g, '');
+        const telefono = cliente.telefono.replace(/[^0-9+]/g, '');
+        const url = `sms:${telefono}?body=${encodeURIComponent(mensaje)}`;
+        window.open(url, '_blank');
+        cliente.estado = 'contactado';
+        renderTable();
+        showToast(`✉️ SMS enviado a ${cliente.nombre}`);
+    }
+
+    function enviarEmail(id) {
+        const cliente = getClienteById(id);
+        if (!cliente) return;
+        const mensaje = generarMensaje(cliente).replace(/\*/g, '').replace(/_/g, '');
+        const subject = `Fibex - Oferta especial para ${cliente.nombre}`;
+        const url = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mensaje)}`;
+        window.open(url, '_blank');
+        cliente.estado = 'contactado';
+        renderTable();
+        showToast(`📧 Correo enviado a ${cliente.nombre}`);
+    }
+
+    function llamarCliente(id) {
+        const cliente = getClienteById(id);
+        if (!cliente) return;
+        const telefono = cliente.telefono.replace(/[^0-9+]/g, '');
+        window.location.href = `tel:${telefono}`;
+        showToast(`📞 Llamando a ${cliente.nombre}...`);
+    }
+
+    function marcarAceptado(id) {
+        const cliente = getClienteById(id);
+        if (!cliente) return;
+        cliente.estado = 'aceptado';
+
+        const asunto = `${cliente.nombre} - ${cliente.telefono} ha aceptado la promoción`;
+        const cuerpo = `✅ NUEVA ACEPTACIÓN DE PROMOCIÓN
+
+Cliente: ${cliente.nombre}
+Teléfono: ${cliente.telefono}
+Sector: ${cliente.sector}
+Empresa actual: ${cliente.servicio}
+
+📋 DATOS DEL CLIENTE:
+(Completar cuando el cliente envíe el formulario)
+
+📅 Fecha de aceptación: ${new Date().toLocaleString()}
+
+🚀 Acción sugerida: Contactar al cliente para formalizar el cambio.`;
+
+        const mailto = `mailto:tromp.admicc14@gmail.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+        window.open(mailto, '_blank');
+
+        renderTable();
+        showToast(`✅ ${cliente.nombre} marcado como aceptó. Notificación enviada.`);
+    }
+
+    function enviarMasivo() {
+        const checkboxes = document.querySelectorAll('.row-checkbox:checked');
+        if (checkboxes.length === 0) {
+            showToast('⚠️ Selecciona al menos un cliente', 'error');
+            return;
+        }
+
+        const ids = [];
+        checkboxes.forEach(cb => ids.push(parseInt(cb.dataset.id)));
+
+        if (!confirm(`¿Enviar mensaje a ${ids.length} clientes seleccionados por WhatsApp?`)) return;
+
+        ids.forEach(id => {
+            setTimeout(() => enviarWhatsApp(id), 500);
+        });
+
+        showToast(`📨 Enviando mensajes a ${ids.length} clientes...`);
+    }
+
+    function exportarAceptados() {
+        const aceptados = clientes.filter(c => c.estado === 'aceptado');
+        if (aceptados.length === 0) {
+            alert('No hay clientes que hayan aceptado la promoción aún.');
+            return;
+        }
+
+        let csv = 'Nombre,Teléfono,Sector,Servicio Actual,Fecha Aceptación\n';
+        aceptados.forEach(c => {
+            csv += `"${c.nombre}","${c.telefono}","${c.sector}","${c.servicio}","${new Date().toLocaleString()}"\n`;
+        });
+
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `clientes_aceptados_${new Date().toISOString().slice(0,10)}.csv`;
+        link.click();
+
+        showToast(`📥 Exportados ${aceptados.length} clientes aceptados`);
+    }
+
+    // ============================================================
+    // 5. TOAST NOTIFICACIÓN
+    // ============================================================
+
+    function showToast(message, type = 'success') {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = 'toast' + (type === 'error' ? ' error' : '');
+        toast.style.display = 'block';
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => {
+            toast.style.display = 'none';
+        }, 4000);
+    }
+
+    // ============================================================
+    // 6. INICIALIZAR
+    // ============================================================
+
+    renderTable();
+
+    console.log('🚀 Panel de Campaña Fibex cargado correctamente');
+    console.log(`📊 Total de clientes: ${clientes.length}`);
+</script>
+
+</body>
+</html>
