@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Control - Campaña Fibex</title>
+    <title>Panel Fibex - 521 Clientes</title>
     <style>
         * {
             margin: 0;
@@ -22,7 +22,6 @@
             margin: 0 auto;
         }
 
-        /* HEADER */
         .header {
             background: linear-gradient(135deg, #0033a0, #0066cc);
             color: white;
@@ -50,10 +49,6 @@
             flex-wrap: wrap;
         }
 
-        .header .stats div {
-            text-align: center;
-        }
-
         .header .stats .number {
             font-size: 28px;
             font-weight: 700;
@@ -65,7 +60,6 @@
             opacity: 0.8;
         }
 
-        /* FILTROS */
         .filters {
             background: white;
             padding: 20px 25px;
@@ -120,7 +114,6 @@
             background: #219a52;
         }
 
-        /* TABLA */
         .table-wrapper {
             background: white;
             border-radius: 12px;
@@ -134,7 +127,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         thead {
@@ -146,11 +139,11 @@
         }
 
         thead th {
-            padding: 14px 16px;
+            padding: 12px 14px;
             text-align: left;
             white-space: nowrap;
             font-weight: 600;
-            font-size: 12px;
+            font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -165,106 +158,62 @@
         }
 
         tbody td {
-            padding: 12px 16px;
+            padding: 10px 14px;
             vertical-align: middle;
         }
 
         .badge {
             display: inline-block;
-            padding: 4px 12px;
+            padding: 3px 10px;
             border-radius: 20px;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
         }
 
-        .badge-sin {
-            background: #ff4444;
-            color: white;
-        }
+        .badge-sin { background: #ff4444; color: white; }
+        .badge-netuno { background: #ff8800; color: white; }
+        .badge-tecnoven { background: #9b59b6; color: white; }
+        .badge-teranet { background: #1abc9c; color: white; }
+        .badge-cantv { background: #3498db; color: white; }
+        .badge-fibranet { background: #2c3e50; color: white; }
+        .badge-telecom { background: #e67e22; color: white; }
+        .badge-cdm { background: #8e44ad; color: white; }
+        .badge-aceptado { background: #27ae60; color: white; }
+        .badge-pendiente { background: #95a5a6; color: white; }
+        .badge-otro { background: #7f8c8d; color: white; }
+        .badge-fibex { background: #e74c3c; color: white; }
+        .badge-inter { background: #f39c12; color: white; }
 
-        .badge-netuno {
-            background: #ff8800;
-            color: white;
-        }
-
-        .badge-tecnoven {
-            background: #9b59b6;
-            color: white;
-        }
-
-        .badge-teranet {
-            background: #1abc9c;
-            color: white;
-        }
-
-        .badge-cantv {
-            background: #3498db;
-            color: white;
-        }
-
-        .badge-aceptado {
-            background: #27ae60;
-            color: white;
-        }
-
-        .badge-pendiente {
-            background: #95a5a6;
-            color: white;
-        }
-
-        /* BOTONES DE ACCIÓN */
         .actions {
             display: flex;
-            gap: 6px;
+            gap: 4px;
             flex-wrap: wrap;
         }
 
         .actions button {
             border: none;
-            padding: 6px 12px;
-            border-radius: 6px;
+            padding: 5px 10px;
+            border-radius: 5px;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
             transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
         }
 
-        .btn-wsp {
-            background: #25D366;
-            color: white;
-        }
+        .btn-wsp { background: #25D366; color: white; }
         .btn-wsp:hover { background: #1da851; }
-
-        .btn-sms {
-            background: #f39c12;
-            color: white;
-        }
+        .btn-sms { background: #f39c12; color: white; }
         .btn-sms:hover { background: #d68910; }
-
-        .btn-email {
-            background: #e74c3c;
-            color: white;
-        }
+        .btn-email { background: #e74c3c; color: white; }
         .btn-email:hover { background: #c0392b; }
-
-        .btn-llamar {
-            background: #2ecc71;
-            color: white;
-        }
+        .btn-llamar { background: #2ecc71; color: white; }
         .btn-llamar:hover { background: #27ae60; }
-
-        .btn-aceptar {
-            background: #0033a0;
-            color: white;
-        }
+        .btn-aceptar { background: #0033a0; color: white; }
         .btn-aceptar:hover { background: #002277; }
 
         .checkbox-custom {
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             cursor: pointer;
             accent-color: #0033a0;
         }
@@ -273,7 +222,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 18px 25px;
+            padding: 15px 25px;
             background: white;
             border-top: 1px solid #eef0f2;
             border-radius: 0 0 12px 12px;
@@ -282,22 +231,23 @@
         }
 
         .pagination .info {
-            font-size: 14px;
+            font-size: 13px;
             color: #555;
         }
 
         .pagination .pages {
             display: flex;
-            gap: 6px;
+            gap: 5px;
         }
 
         .pagination .pages button {
-            padding: 8px 14px;
+            padding: 6px 12px;
             border: 1px solid #ddd;
-            border-radius: 6px;
+            border-radius: 5px;
             background: white;
             cursor: pointer;
             font-weight: 600;
+            font-size: 13px;
         }
 
         .pagination .pages button.active {
@@ -340,8 +290,8 @@
             .filters { flex-direction: column; }
             .filters input, .filters select { min-width: 100%; }
             .actions { justify-content: center; }
-            table { font-size: 12px; }
-            thead th, tbody td { padding: 8px 10px; }
+            table { font-size: 11px; }
+            thead th, tbody td { padding: 6px 8px; }
         }
     </style>
 </head>
@@ -351,11 +301,11 @@
 
     <!-- HEADER -->
     <div class="header">
-        <h1>🚀 <span>Fibex</span> · Panel de Campaña</h1>
+        <h1>🚀 <span>Fibex</span> · Panel de Control</h1>
         <div class="stats">
             <div>
                 <div class="number" id="totalClientes">0</div>
-                <div class="label">Total Clientes</div>
+                <div class="label">Total</div>
             </div>
             <div>
                 <div class="number" id="sinServicio">0</div>
@@ -363,7 +313,7 @@
             </div>
             <div>
                 <div class="number" id="aceptados">0</div>
-                <div class="label">Aceptaron Promo</div>
+                <div class="label">Aceptaron</div>
             </div>
             <div>
                 <div class="number" id="contactados">0</div>
@@ -374,28 +324,30 @@
 
     <!-- FILTROS -->
     <div class="filters">
-        <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre, teléfono o sector..." onkeyup="filterTable()">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar..." onkeyup="filterTable()">
         <select id="filterServicio" onchange="filterTable()">
             <option value="todos">Todos los servicios</option>
             <option value="sin">Sin servicio</option>
-            <option value="netuno">Netuno / NEP UNO</option>
+            <option value="netuno">Netuno</option>
             <option value="tecnoven">Tecnoven</option>
             <option value="teranet">Teranet</option>
             <option value="cantv">Cantv</option>
             <option value="fibranet">Fibranet</option>
-            <option value="telecom">Telecom / Fonet</option>
+            <option value="telecom">Telecom</option>
             <option value="cdm">CDM</option>
+            <option value="fibex">Fibex</option>
+            <option value="inter">Inter</option>
             <option value="otro">Otros</option>
         </select>
         <select id="filterEstado" onchange="filterTable()">
             <option value="todos">Todos los estados</option>
             <option value="pendiente">Pendiente</option>
-            <option value="aceptado">Aceptó promoción</option>
+            <option value="aceptado">Aceptó</option>
             <option value="contactado">Contactado</option>
         </select>
-        <button class="btn-filter" onclick="resetFilters()">🔄 Limpiar filtros</button>
+        <button class="btn-filter" onclick="resetFilters()">🔄 Limpiar</button>
         <button class="btn-filter" style="background:#27ae60;" onclick="enviarMasivo()">📨 Enviar masivo</button>
-        <button class="btn-export" onclick="exportarAceptados()">📥 Exportar aceptados</button>
+        <button class="btn-export" onclick="exportarAceptados()">📥 Exportar</button>
     </div>
 
     <!-- TABLA -->
@@ -403,18 +355,18 @@
         <table>
             <thead>
                 <tr>
-                    <th style="width:30px;"><input type="checkbox" id="selectAll" onchange="toggleAllCheckboxes()" class="checkbox-custom"></th>
+                    <th style="width:25px;"><input type="checkbox" id="selectAll" onchange="toggleAllCheckboxes()" class="checkbox-custom"></th>
                     <th>#</th>
                     <th>Nombre</th>
                     <th>Teléfono</th>
                     <th>Sector</th>
-                    <th>Servicio Actual</th>
+                    <th>Servicio</th>
                     <th>Estado</th>
-                    <th style="min-width:220px;">Acciones</th>
+                    <th style="min-width:180px;">Acciones</th>
                 </tr>
             </thead>
             <tbody id="tablaBody">
-                <!-- Los datos se cargan desde JavaScript -->
+                <!-- Datos cargados desde JavaScript -->
             </tbody>
         </table>
     </div>
@@ -429,55 +381,605 @@
 
 </div>
 
-<!-- TOAST NOTIFICACIÓN -->
-<div class="toast" id="toast">✅ Mensaje enviado correctamente</div>
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Mensaje enviado</div>
 
 <script>
     // ============================================================
-    // 1. DATOS DE CLIENTES (MUESTRA - 20 CLIENTES)
-    // En la versión final, aquí van los 380+ clientes completos
+    // CONFIGURACIÓN - USUARIO DE GITHUB
+    // ============================================================
+
+    const usuarioGitHub = "Alextromp";
+    const enlaceBase = `https://${usuarioGitHub}.github.io/fibex-formulario/`;
+    const correoNotificacion = "tromp.admicc14@gmail.com";
+
+    // ============================================================
+    // 1. LOS 521 CLIENTES COMPLETOS
     // ============================================================
 
     const clientes = [
+        // --- CLIENTES DE 412-1437236 ---
         { id: 1, nombre: "Erica Hernández", telefono: "0414-4291906", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
         { id: 2, nombre: "Rosalba González", telefono: "0414-4388970", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
         { id: 3, nombre: "Marisol Hurvina", telefono: "0414-4295652", sector: "Valencey", servicio: "nec1", estado: "pendiente" },
-        { id: 4, nombre: "Mariana Lira", telefono: "0424-4047072", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 5, nombre: "Arelis Albes", telefono: "0414-4072340", sector: "Balencey", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 6, nombre: "Junior Samora", telefono: "0412-5008883", sector: "Balencey", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 7, nombre: "Yoanny Linares", telefono: "0412-1536420", sector: "Jarales", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 8, nombre: "María Garce", telefono: "0412-8323940", sector: "Jarales", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 9, nombre: "Alberto Velasquez", telefono: "0424-4759029", sector: "Valencey", servicio: "ne1", estado: "pendiente" },
-        { id: 10, nombre: "Waineh Mendes", telefono: "0424-4407599", sector: "Valencey", servicio: "n1", estado: "pendiente" },
-        { id: 11, nombre: "Mauri Arraez", telefono: "0414-5818337", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 12, nombre: "Enllerlis Hernández", telefono: "0412-4607021", sector: "Balencey", servicio: "ne1", estado: "pendiente" },
-        { id: 13, nombre: "Diana Hortis", telefono: "0424-4583235", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 14, nombre: "Fabiola Martines", telefono: "0412-6329288", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 15, nombre: "Nelis Guillén", telefono: "0414-4964665", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 16, nombre: "Ester Aaparcedo", telefono: "0424-4308931", sector: "Valencey", servicio: "texno Ben", estado: "pendiente" },
-        { id: 17, nombre: "José González", telefono: "0414-4829221", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 18, nombre: "Andrib Parra", telefono: "0412-0333773", sector: "Arales", servicio: "nep1", estado: "pendiente" },
-        { id: 19, nombre: "Marcela Peres", telefono: "0414-4080231", sector: "Arales", servicio: "ned1", estado: "pendiente" },
-        { id: 20, nombre: "José Espinosa", telefono: "0414-4121932", sector: "Arales", servicio: "fonex", estado: "pendiente" },
-        { id: 21, nombre: "Rómulo Caballero", telefono: "0412-4415877", sector: "Arales", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 22, nombre: "Julia Rondon", telefono: "0424-4037797", sector: "Arales", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 23, nombre: "Carlos Briceños", telefono: "0414-1595426", sector: "Arales", servicio: "Sin servicio", estado: "pendiente" },
-        { id: 24, nombre: "Cristal Castillo", telefono: "0412-4002444", sector: "Arales", servicio: "fubex", estado: "pendiente" },
-        { id: 25, nombre: "Liz Laya", telefono: "0424-4430625", sector: "Valencei", servicio: "Netuno", estado: "pendiente" }
+        { id: 4, nombre: "Eleyda Peres", telefono: "0424-4624803", sector: "Bale Cey", servicio: "Fibex", estado: "pendiente" },
+        { id: 5, nombre: "Mariana Lira", telefono: "0424-4047072", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 6, nombre: "Luz Blanquise", telefono: "0424-4214445", sector: "Balebcey", servicio: "Fibex", estado: "pendiente" },
+        { id: 7, nombre: "Rosa Crespo", telefono: "0424-4717231", sector: "Balebcey", servicio: "Fibex", estado: "pendiente" },
+        { id: 8, nombre: "Arelis Albes", telefono: "0414-4072340", sector: "Balencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 9, nombre: "Yohaudimar Tarasona", telefono: "0414-5912173", sector: "Balebcey", servicio: "Fibex", estado: "pendiente" },
+        { id: 10, nombre: "Junior Samora", telefono: "0412-5008883", sector: "Balencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 11, nombre: "Yoanny Linares", telefono: "0412-1536420", sector: "Jarales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 12, nombre: "María Garce", telefono: "0412-8323940", sector: "Jarales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 13, nombre: "Alberto Velasquez", telefono: "0424-4759029", sector: "Valencey", servicio: "ne1", estado: "pendiente" },
+        { id: 14, nombre: "Paola Horita", telefono: "0412-0402907", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 15, nombre: "Waineh Mendes", telefono: "0424-4407599", sector: "Valencey", servicio: "n1", estado: "pendiente" },
+        { id: 16, nombre: "Mauri Arraez", telefono: "0414-5818337", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 17, nombre: "Enllerlis Hernández", telefono: "0412-4607021", sector: "Balencey", servicio: "ne1", estado: "pendiente" },
+        { id: 18, nombre: "Daniela Granda", telefono: "0412-8508973", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 19, nombre: "Diana Hortis", telefono: "0424-4583235", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 20, nombre: "Iliana Harake", telefono: "0424-4531561", sector: "Valencei", servicio: "Fibex", estado: "pendiente" },
+        { id: 21, nombre: "Daiyer Verdosa", telefono: "0424-4515743", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 22, nombre: "Fabiola Martines", telefono: "0412-6329288", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 23, nombre: "Yulexi González", telefono: "0414-1480043", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 24, nombre: "Nelis Guillén", telefono: "0414-4964665", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 25, nombre: "Ester Aaparcedo", telefono: "0424-4308931", sector: "Valencey", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 26, nombre: "José González", telefono: "0414-4829221", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 27, nombre: "Yosivel Carvajal", telefono: "0412-1794605", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 28, nombre: "Eduardo Pérez", telefono: "0412-9445968", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 29, nombre: "Miguel Brito", telefono: "0412-4550020", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 30, nombre: "Selia Martines", telefono: "0424-4053232", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 31, nombre: "Andrib Parra", telefono: "0412-0333773", sector: "Arales", servicio: "nep1", estado: "pendiente" },
+        { id: 32, nombre: "Marcela Peres", telefono: "0414-4080231", sector: "Arales", servicio: "ned1", estado: "pendiente" },
+        { id: 33, nombre: "José Espinosa", telefono: "0414-4121932", sector: "Arales", servicio: "fonex", estado: "pendiente" },
+        { id: 34, nombre: "Rómulo Caballero", telefono: "0412-4415877", sector: "Arales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 35, nombre: "Julia Rondon", telefono: "0424-4037797", sector: "Arales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 36, nombre: "Nair Flores", telefono: "0412-6720482", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 37, nombre: "Cristal Castillo", telefono: "0412-4002444", sector: "Arales", servicio: "fubex", estado: "pendiente" },
+        { id: 38, nombre: "Fredis Carrillos", telefono: "0424-4084733", sector: "Abadía", servicio: "Fibex", estado: "pendiente" },
+        { id: 39, nombre: "Imelda Camacho", telefono: "0424-4343175", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 40, nombre: "Carlos Briceños", telefono: "0414-1595426", sector: "Arales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 41, nombre: "Yeimy Rodrigre", telefono: "0424-4146804", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 42, nombre: "Gustavo Castro", telefono: "024186836", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 43, nombre: "Nacy García", telefono: "0414-5972092", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 44, nombre: "Alejandro Medina", telefono: "0412-9195434", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 45, nombre: "Alicia Briceño", telefono: "0412-6668420", sector: "Magallanes", servicio: "Conet", estado: "pendiente" },
+        { id: 46, nombre: "Eduar Prato", telefono: "0424-4658204", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 47, nombre: "Yorgelis Lovera", telefono: "0412-5970927", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 48, nombre: "Yeison Diaz", telefono: "0424-4962597", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 49, nombre: "Yilda Aponte", telefono: "0412-4112810", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 50, nombre: "Daniel Pimentel", telefono: "0412-9993134", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 51, nombre: "Alfredo Ballesteros", telefono: "0412-3552865", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 52, nombre: "Carmen Almado", telefono: "0414-4043217", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 53, nombre: "Pablo Duque", telefono: "0412-4197852", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 54, nombre: "Juan Sánchez", telefono: "0414-5804057", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 55, nombre: "Luislari Peres", telefono: "0414-4983943", sector: "Arales", servicio: "ninguno", estado: "pendiente" },
+        { id: 56, nombre: "Juan Colaco", telefono: "0414-142787", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 57, nombre: "Estefani Fernandez", telefono: "0424-601664", sector: "Arales", servicio: "ne1", estado: "pendiente" },
+        { id: 58, nombre: "Manuel Salceda", telefono: "0414-4085657", sector: "Arales", servicio: "nec1", estado: "pendiente" },
+        { id: 59, nombre: "Carlos Travieso", telefono: "0412-7141588", sector: "Arales", servicio: "nec1", estado: "pendiente" },
+        { id: 60, nombre: "Angeles Dias", telefono: "0424-4524424", sector: "Jarales", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 61, nombre: "Luis Lopes", telefono: "0412-5393390", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 62, nombre: "Antonio Espinosa", telefono: "0412-4156941", sector: "Jales", servicio: "Fibex", estado: "pendiente" },
+        { id: 63, nombre: "Luiz Ochoa", telefono: "0412-9906580", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 64, nombre: "Marinela Lobera", telefono: "0412-7361497", sector: "Jarales", servicio: "nec1", estado: "pendiente" },
+        { id: 65, nombre: "Gustavo Guerra", telefono: "0412-4119100", sector: "Jarales", servicio: "nec1", estado: "pendiente" },
+        { id: 66, nombre: "Llenifee González", telefono: "0412-8479139", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 67, nombre: "Anabel Peres", telefono: "0424-4388344", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 68, nombre: "Luis Orrredor", telefono: "0412-7425434", sector: "Jales", servicio: "nex1", estado: "pendiente" },
+        { id: 69, nombre: "Raul Alonso", telefono: "0424-4068555", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 70, nombre: "Keila Hernández", telefono: "0412-5012378", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 71, nombre: "Angelica Rejinfo", telefono: "0412-4426146", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 72, nombre: "Duglas Gratoron", telefono: "0412-8208040", sector: "Jarales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 73, nombre: "Ramón Leal", telefono: "0414-3431911", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+
+        // --- CLIENTES DE 416-7412927 ---
+        { id: 74, nombre: "Liz Laya", telefono: "0424-4430625", sector: "Valencei", servicio: "Netuno", estado: "pendiente" },
+        { id: 75, nombre: "Rubén Bordones", telefono: "0412-0547803", sector: "Velencei", servicio: "Fibex", estado: "pendiente" },
+        { id: 76, nombre: "Ángela Gómez", telefono: "0422-6389514", sector: "Velencei", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 77, nombre: "Mérida Marquez", telefono: "0414-407551", sector: "Velencei", servicio: "Netuno", estado: "pendiente" },
+        { id: 78, nombre: "Mauris Díaz", telefono: "0412-4479808", sector: "Velencei", servicio: "Netuno", estado: "pendiente" },
+        { id: 79, nombre: "Ángela Reina", telefono: "0414-5951167", sector: "Velencei", servicio: "Teranet", estado: "pendiente" },
+        { id: 80, nombre: "Dani Ruiz", telefono: "0414-0350550", sector: "Velenci", servicio: "Netuno", estado: "pendiente" },
+        { id: 81, nombre: "Alexandra Solorzano", telefono: "0424-4078044", sector: "Velencei", servicio: "Fibex", estado: "pendiente" },
+        { id: 82, nombre: "Orlanis Pastrano", telefono: "0424-4045853", sector: "Velencei", servicio: "Netuno", estado: "pendiente" },
+        { id: 83, nombre: "Roxy Mendoza", telefono: "0412-5790902", sector: "Velencei", servicio: "Fibex", estado: "pendiente" },
+        { id: 84, nombre: "Yuliber Melendez", telefono: "0424-4200658", sector: "Velencei", servicio: "Fibex", estado: "pendiente" },
+        { id: 85, nombre: "Saba de Madreste", telefono: "0414-0415641", sector: "Velencei", servicio: "Netuno", estado: "pendiente" },
+        { id: 86, nombre: "Amanda de Jesús", telefono: "0414-4076150", sector: "Velencei", servicio: "Netuno", estado: "pendiente" },
+        { id: 87, nombre: "Margarita Rangel", telefono: "0424-4354887", sector: "Valencei", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 88, nombre: "Andrea Civira", telefono: "0424-4412219", sector: "Valencei", servicio: "Fibex", estado: "pendiente" },
+        { id: 89, nombre: "Carmen Saavedra", telefono: "0426-8445177", sector: "Campo Solo", servicio: "Fibex", estado: "pendiente" },
+        { id: 90, nombre: "Aquino Cargos", telefono: "0424-4464734", sector: "Velencei", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 91, nombre: "Carelys Peña", telefono: "0412-8207245", sector: "Valencei", servicio: "Fibex", estado: "pendiente" },
+        { id: 92, nombre: "Yamileth Castro", telefono: "0424-4006911", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 93, nombre: "Anabel Torres", telefono: "0424-5737653", sector: "Magallanes", servicio: "Inter", estado: "pendiente" },
+        { id: 94, nombre: "Mary Borgas", telefono: "0412-4117251", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 95, nombre: "Anigni Rodríguez", telefono: "0414-4427617", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 96, nombre: "Ángel Rivas", telefono: "0412-480628", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 97, nombre: "Anni Herrera", telefono: "0414-5831008", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 98, nombre: "Edwin Díaz", telefono: "0412-8965262", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 99, nombre: "Ronald Mieres", telefono: "0424-4132475", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 100, nombre: "Robert Olivo", telefono: "0414-5814122", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 101, nombre: "Osvani Arias", telefono: "0414-5846548", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 102, nombre: "Tomas García", telefono: "0424-4031886", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 103, nombre: "Hector Perez", telefono: "0412-785337", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 104, nombre: "Jesus Ortuño", telefono: "0412-8737437", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 105, nombre: "Nairobi Urbina", telefono: "0424-4071151", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 106, nombre: "Hugo González", telefono: "0412-2821780", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 107, nombre: "Eris Pino", telefono: "0414-4026088", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 108, nombre: "Gerselin Olivo", telefono: "0424-4937644", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 109, nombre: "Josué Acosta", telefono: "0412-9757641", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 110, nombre: "Freibi Gomez", telefono: "0424-4102096", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 111, nombre: "Yamileth Herrera", telefono: "0414-4101506", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 112, nombre: "Jose Leal", telefono: "0412-853703", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 113, nombre: "Rossan Borraz", telefono: "0414-0343302", sector: "Magallanes", servicio: "Ava", estado: "pendiente" },
+        { id: 114, nombre: "Aurvelis Anaya", telefono: "0414-4084500", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 115, nombre: "Yusmary Coronado", telefono: "0412-5364433", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 116, nombre: "Luz Hernández", telefono: "0414-4016134", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 117, nombre: "Maritza Perez", telefono: "0424-4392047", sector: "Magallanes", servicio: "Inter", estado: "pendiente" },
+        { id: 118, nombre: "Merlis Cordero", telefono: "0424-4295740", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 119, nombre: "Linay Arias", telefono: "0424-4227608", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 120, nombre: "Jennifer Acosta", telefono: "0424-4066358", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 121, nombre: "Darlis González", telefono: "0412-9063352", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 122, nombre: "Talia Sequera", telefono: "0414-5971837", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 123, nombre: "Kelly Lopez", telefono: "0416-4497573", sector: "Magallanes", servicio: "CDM", estado: "pendiente" },
+        { id: 124, nombre: "Rocio Nieto", telefono: "0414-4020559", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 125, nombre: "Alba Estaba", telefono: "0414-9422005", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 126, nombre: "Daniel Leo", telefono: "0414-4058782", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 127, nombre: "Jhonny Hernández", telefono: "0414-4310173", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 128, nombre: "Rafael Pérez", telefono: "0424-4569393", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 129, nombre: "Maribel Villegas", telefono: "0424-4066551", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 130, nombre: "José Caldera", telefono: "0412-0707654", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 131, nombre: "José Colmenares", telefono: "0414-4222018", sector: "Arales", servicio: "Fonet", estado: "pendiente" },
+        { id: 132, nombre: "Jesus Romero", telefono: "0424-4062026", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 133, nombre: "Solimar Irali", telefono: "0424-4337066", sector: "Arales", servicio: "Fonet", estado: "pendiente" },
+        { id: 134, nombre: "Anabel Díaz", telefono: "0412-8788969", sector: "Arales", servicio: "Fonet", estado: "pendiente" },
+        { id: 135, nombre: "Nilda Mendez", telefono: "0414-5830126", sector: "Arales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 136, nombre: "Kimberly Rivero", telefono: "0424-4156683", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 137, nombre: "Mildre Pillaca", telefono: "0424-4065898", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 138, nombre: "Diego González", telefono: "0412-4550061", sector: "Jarales", servicio: "Cantv", estado: "pendiente" },
+        { id: 139, nombre: "Joseph Hernández", telefono: "0424-4149665", sector: "Jarales", servicio: "Cantv", estado: "pendiente" },
+        { id: 140, nombre: "Samuel Ortega", telefono: "0424-4075179", sector: "Jareles", servicio: "Fibex", estado: "pendiente" },
+        { id: 141, nombre: "Majiba Bou", telefono: "0414-4221113", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 142, nombre: "Irini Perez", telefono: "0424-4962926", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 143, nombre: "Noemí Suerez", telefono: "0424-8725029", sector: "Jarels", servicio: "Simple TV", estado: "pendiente" },
+        { id: 144, nombre: "Valeria Moreno", telefono: "0424-4746068", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 145, nombre: "Albani Ramos", telefono: "0426-6426206", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 146, nombre: "Aura Callamo", telefono: "0426-5410395", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 147, nombre: "Elena Salas", telefono: "0414-4986883", sector: "Jarels", servicio: "Fibex", estado: "pendiente" },
+        { id: 148, nombre: "Liber Centeno", telefono: "0412-8647018", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 149, nombre: "Dayana Caracas", telefono: "0412-9337114", sector: "Jarales", servicio: "Cantv", estado: "pendiente" },
+        { id: 150, nombre: "Roberto Bolivar", telefono: "0424-4088681", sector: "Jarales", servicio: "Cantv", estado: "pendiente" },
+        { id: 151, nombre: "Ingrid Rodríguez", telefono: "0414-4029852", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 152, nombre: "Romina Aldana", telefono: "0412-8888862", sector: "Jarales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 153, nombre: "Luissanni Herre", telefono: "0414-4009271", sector: "Jarales", servicio: "Netuno", estado: "pendiente" },
+        { id: 154, nombre: "Ricardo Cordero", telefono: "0412-4381157", sector: "Jarales", servicio: "Netuno", estado: "pendiente" },
+        { id: 155, nombre: "José Perez", telefono: "0414-4421384", sector: "Jarales", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 156, nombre: "Reina Hernández", telefono: "0414-5958116", sector: "Jarales", servicio: "Cantv", estado: "pendiente" },
+        { id: 157, nombre: "Eiffel Bonilla", telefono: "0416-1432829", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 158, nombre: "Estefanía Fernández", telefono: "0412-4153450", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 159, nombre: "Rafael Gil", telefono: "0426-2400561", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 160, nombre: "Cesar Saavedra", telefono: "0412-8411399", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 161, nombre: "María Aular", telefono: "0414-4287789", sector: "Jarales", servicio: "Netuno", estado: "pendiente" },
+
+        // --- CLIENTES DE 412-1995784 ---
+        { id: 162, nombre: "Roraima Ojeda", telefono: "0412-8203047", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 163, nombre: "Aarón Ramírez", telefono: "0412-878****", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 164, nombre: "Liseth Torres", telefono: "0414-4827377", sector: "Valencey", servicio: "NEP UNo", estado: "pendiente" },
+        { id: 165, nombre: "Kiriasqui García", telefono: "0422-4237231", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 166, nombre: "Milsi Galindez", telefono: "0412-3992520", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 167, nombre: "Jhonatan Matas", telefono: "+57 3203913818", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 168, nombre: "Angel Sosa", telefono: "0414-9401330", sector: "Valencey", servicio: "nep uno", estado: "pendiente" },
+        { id: 169, nombre: "Lisamara Araque", telefono: "0412-5670244", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 170, nombre: "Elio Carrero", telefono: "0412-4475833", sector: "Valencey", servicio: "nep uno", estado: "pendiente" },
+        { id: 171, nombre: "Daniel Mora", telefono: "0424-4235355", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 172, nombre: "Antonio (sin apellido)", telefono: "0414-4217133", sector: "Valencey", servicio: "Venet", estado: "pendiente" },
+        { id: 173, nombre: "Maria Carrasquero", telefono: "+57 3222137451", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 174, nombre: "Alan Monsalve", telefono: "0414-5945094", sector: "Valencey", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 175, nombre: "María Gaviria", telefono: "0426-2252878", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 176, nombre: "Carlos Laverde", telefono: "0414-4003874", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 177, nombre: "Ana García", telefono: "0426-2489189", sector: "Valencey", servicio: "nep uno", estado: "pendiente" },
+        { id: 178, nombre: "Rosa Ramirez", telefono: "0414-4705766", sector: "Valencey", servicio: "nep uno", estado: "pendiente" },
+        { id: 179, nombre: "Yazziel Antón", telefono: "0412-6904879", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 180, nombre: "Douglas Mota", telefono: "0414-4075550", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 181, nombre: "Jonatan Mireles", telefono: "0414-4224465", sector: "Valencey", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 182, nombre: "Alexandra Hernández", telefono: "0424-4113084", sector: "Valencey", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 183, nombre: "Mauricio Castro", telefono: "0424-4503406", sector: "Valencey", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 184, nombre: "Adriana Gonzales", telefono: "0416-3390455", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 185, nombre: "José Hernández", telefono: "0412-8569427", sector: "Valencey", servicio: "Fibranet", estado: "pendiente" },
+        { id: 186, nombre: "Franklin Castro", telefono: "0414-8733777", sector: "Valencey", servicio: "nep uno", estado: "pendiente" },
+        { id: 187, nombre: "Leonel Gonzalez", telefono: "0414-8733777", sector: "Fibranet", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 188, nombre: "Diego Rivero", telefono: "0412-5012190", sector: "Valencey", servicio: "Nep uno", estado: "pendiente" },
+        { id: 189, nombre: "Yelitsa Banguera", telefono: "0414-4966790", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 190, nombre: "Keyla Flores", telefono: "0414-4027998", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 191, nombre: "Juana Moreno", telefono: "0416-4299527", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 192, nombre: "Senis Armado", telefono: "0424-4272418", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 193, nombre: "Oscar Gómez", telefono: "0414-5976404", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 194, nombre: "Madelis Ruiz", telefono: "0414-4309087", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 195, nombre: "Nely Acosta", telefono: "0424-4043997", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 196, nombre: "William Páez", telefono: "0424-4020885", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 197, nombre: "Tibisay (sin apellido)", telefono: "0424-4197711", sector: "Magallanes", servicio: "NEP UNo", estado: "pendiente" },
+        { id: 198, nombre: "Héctor Bordones", telefono: "0424-4069735", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 199, nombre: "Yoni Barrera", telefono: "0424-4381302", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 200, nombre: "Mariana Silva", telefono: "0424-4108287", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 201, nombre: "María Suárez", telefono: "0414-4341644", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 202, nombre: "Raegida El Donaye", telefono: "0424-5544263", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 203, nombre: "Xioani Peña", telefono: "0414-9405134", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 204, nombre: "Fransis Castro", telefono: "0426-5460695", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 205, nombre: "David Cabello", telefono: "0424-4182284", sector: "Magallanes", servicio: "Inter", estado: "pendiente" },
+        { id: 206, nombre: "Yurisma Díaz", telefono: "0412-8426609", sector: "Magallanes", servicio: "NEP UNo", estado: "pendiente" },
+        { id: 207, nombre: "Susana Tovar", telefono: "0412-5037617", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 208, nombre: "Sinai Rein", telefono: "0424-4349729", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 209, nombre: "Gladys Valera", telefono: "0414-5812273", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 210, nombre: "Engelbert Espinoza", telefono: "0424-4030426", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 211, nombre: "Zore Vargas", telefono: "0424-4972693", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 212, nombre: "Miriam Espínola", telefono: "0426-2041763", sector: "Magallanes", servicio: "Fibranet", estado: "pendiente" },
+        { id: 213, nombre: "Luis Tovar", telefono: "0414-4076548", sector: "Lomas de Funba", servicio: "Fibex", estado: "pendiente" },
+        { id: 214, nombre: "Gilbert Castillo", telefono: "0414-4123812", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 215, nombre: "Maria González", telefono: "0424-4545836", sector: "Magallanes", servicio: "NEP UNo", estado: "pendiente" },
+        { id: 216, nombre: "Aileen Márquez", telefono: "0422-0903143", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 217, nombre: "Rut Machado", telefono: "0422-6410783", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 218, nombre: "Cristian Pérez", telefono: "0412-1143939", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 219, nombre: "Carlos Hernández", telefono: "0414-4137676", sector: "Magallanes", servicio: "NEP UNo", estado: "pendiente" },
+        { id: 220, nombre: "Diego Lopez", telefono: "0412-9115508", sector: "Magallanes", servicio: "NEP UNo", estado: "pendiente" },
+        { id: 221, nombre: "Egdamary Rodríguez", telefono: "0412-0746359", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 222, nombre: "Luis Oviedo", telefono: "0412-0347801", sector: "Magallanes Altamira", servicio: "Fibex", estado: "pendiente" },
+        { id: 223, nombre: "Leonelys Altuve", telefono: "0412-4677549", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 224, nombre: "Blanca Ojeda", telefono: "0412-8882694", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 225, nombre: "Leonardo Vera", telefono: "0414-1484247", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 226, nombre: "Milagro Azuaje", telefono: "0424-8103390", sector: "Magallanes", servicio: "Fibranet", estado: "pendiente" },
+        { id: 227, nombre: "Marielsys Guevara", telefono: "0414-4425395", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 228, nombre: "Milagro Blancos", telefono: "0424-4693859", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 229, nombre: "Alberto Perdomo", telefono: "0412-4872740", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 230, nombre: "Jairo Coronado", telefono: "0414-4956859", sector: "Magallanes", servicio: "Teranet", estado: "pendiente" },
+        { id: 231, nombre: "Daira Pérez", telefono: "0412-8747416", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 232, nombre: "Jorge Domínguez", telefono: "0414-4203804", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 233, nombre: "Karina Andrade", telefono: "0424-4920303", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 234, nombre: "Anaida Gonzales", telefono: "0414-6973125", sector: "Magallanes", servicio: "Teranet", estado: "pendiente" },
+        { id: 235, nombre: "Grecia Abreu", telefono: "0424-4745726", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 236, nombre: "Yésica Castillo", telefono: "0416-5684636", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 237, nombre: "Josue Mejia", telefono: "0412-3023597", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 238, nombre: "Fernando Samudio", telefono: "0424-3102729", sector: "Magallanes", servicio: "Teranet", estado: "pendiente" },
+        { id: 239, nombre: "Coromoto Coronado", telefono: "0414-3499325", sector: "Sin sector", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 240, nombre: "Karelis Díaz", telefono: "0412-4078124", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 241, nombre: "Johan Marisa", telefono: "0424-4149016", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 242, nombre: "Samir Herrera", telefono: "0414-3415826", sector: "Magallanes", servicio: "Teranet", estado: "pendiente" },
+        { id: 243, nombre: "Sheila Bustamante", telefono: "0424-435582", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 244, nombre: "Víctor Linares", telefono: "0414-4266075", sector: "Magallanes", servicio: "Teranet", estado: "pendiente" },
+        { id: 245, nombre: "Devora Martínez", telefono: "0412-3407399", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 246, nombre: "Shantal Gómez", telefono: "0412-8136542", sector: "Magallanes", servicio: "Inter", estado: "pendiente" },
+        { id: 247, nombre: "Cenaida Galván", telefono: "0414-9481886", sector: "Magallanes", servicio: "Fibranet", estado: "pendiente" },
+        { id: 248, nombre: "Karla Guedez", telefono: "0412-0351249", sector: "Magallanes", servicio: "Fibranet", estado: "pendiente" },
+        { id: 249, nombre: "David Perez", telefono: "0426-0292027", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 250, nombre: "Pedro Villegas", telefono: "0414-4084760", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 251, nombre: "Lennys Acosta", telefono: "0412-1621575", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 252, nombre: "Gabriel Castro", telefono: "0412-8301180", sector: "Magallanes", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 253, nombre: "Ana Perdomo", telefono: "0424-4697667", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 254, nombre: "Miguel Sarria", telefono: "0414-4972554", sector: "Arales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 255, nombre: "Wilkys Perez", telefono: "0424-4559182", sector: "Arales", servicio: "Fonet", estado: "pendiente" },
+        { id: 256, nombre: "Albany Blanco", telefono: "0412-2603610", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 257, nombre: "María Valentina Aular", telefono: "0414-9598647", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 258, nombre: "Rosa Peña", telefono: "0424-4065456", sector: "Arales", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 259, nombre: "Karina Contreras", telefono: "0412-8646171", sector: "Arales", servicio: "Fibranet", estado: "pendiente" },
+        { id: 260, nombre: "Yuli López", telefono: "0412-5024612", sector: "Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 261, nombre: "Pedro Jiménez", telefono: "0424-5317340", sector: "Los Arales", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 262, nombre: "Sasha Pérez", telefono: "0412-8224013", sector: "Los Arales", servicio: "Netuno", estado: "pendiente" },
+        { id: 263, nombre: "Tulio Sánchez", telefono: "0412-8597068", sector: "Los Arales", servicio: "Inter", estado: "pendiente" },
+        { id: 264, nombre: "Yeimi Suárez", telefono: "0424-1808985", sector: "Los Arales", servicio: "Netuno", estado: "pendiente" },
+        { id: 265, nombre: "María De Perdomo", telefono: "0412-8477253", sector: "Jarales", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 266, nombre: "Jovani Ramos", telefono: "0414-4312170", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 267, nombre: "Francisco Moreno", telefono: "0412-8944306", sector: "Jarales", servicio: "Fibranet", estado: "pendiente" },
+        { id: 268, nombre: "Elena Martínez", telefono: "0412-7171056", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 269, nombre: "Jesus Tovar", telefono: "+57 3053248282", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 270, nombre: "Mirta Acosta", telefono: "0414-4260604", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 271, nombre: "María Mendoza", telefono: "0414-5853592", sector: "Jarales", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 272, nombre: "Natalia Moreno", telefono: "0414-1421544", sector: "Jarales", servicio: "Fibranet", estado: "pendiente" },
+        { id: 273, nombre: "Andrea Cabrera", telefono: "0414-4091050", sector: "Jarales", servicio: "NEP UNO", estado: "pendiente" },
+        { id: 274, nombre: "Eduardo Rodríguez", telefono: "0424-4600981", sector: "Jarales", servicio: "Teranet", estado: "pendiente" },
+        { id: 275, nombre: "Miguel Pirela", telefono: "0414-4285820", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 276, nombre: "Francisco Corrales", telefono: "0412-7498263", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 277, nombre: "Yenny Peña", telefono: "0416-5498172", sector: "Jarales", servicio: "Teranet", estado: "pendiente" },
+        { id: 278, nombre: "Gabriela Perdomo", telefono: "0424-4197464", sector: "Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 279, nombre: "Gaudyli Sequera", telefono: "0412-2399933", sector: "Jarales", servicio: "Fibranet", estado: "pendiente" },
+
+        // --- CLIENTES DE 414-5812221 ---
+        { id: 280, nombre: "Maritza García", telefono: "0424-4955138", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 281, nombre: "Zulanyeli Torrecilla", telefono: "0412-5010889", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 282, nombre: "José Alvarado", telefono: "0414-4262637", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 283, nombre: "Katiuska Castro", telefono: "0412-8252406", sector: "Valencey", servicio: "Netuno", estado: "pendiente" },
+        { id: 284, nombre: "José Games", telefono: "0424-4306080", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 285, nombre: "Yesica Landaeta", telefono: "0424-4124571", sector: "Valencey", servicio: "Netuno", estado: "pendiente" },
+        { id: 286, nombre: "Henrry García", telefono: "0414-4418709", sector: "Valencey", servicio: "Netuno", estado: "pendiente" },
+        { id: 287, nombre: "Miriam Camacho", telefono: "0424-4079587", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 288, nombre: "Yohanyelis Rivera", telefono: "0412-8811893", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 289, nombre: "Valentina Sosa", telefono: "0424-4215884", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 290, nombre: "José Hernández", telefono: "0412-7146881", sector: "Valencey", servicio: "Netuno", estado: "pendiente" },
+        { id: 291, nombre: "Barbara Conde", telefono: "0414-5826060", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 292, nombre: "Miguelangel Martínez", telefono: "0424-4478202", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 293, nombre: "Elsi Mendoza", telefono: "0414-4068170", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 294, nombre: "Carolina Petit", telefono: "0412-4052549", sector: "Valencey", servicio: "Netuno", estado: "pendiente" },
+        { id: 295, nombre: "Yuneisy Márquez", telefono: "0424-4595401", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 296, nombre: "Reina Gómez", telefono: "0416-1423289", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 297, nombre: "Dayana Hernández", telefono: "0412-5790427", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 298, nombre: "Elizabeth Beudino", telefono: "0412-2562903", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 299, nombre: "Jhoana López", telefono: "0424-4029429", sector: "Valencey", servicio: "Ve sor", estado: "pendiente" },
+        { id: 300, nombre: "Adolfo Castillo", telefono: "0412-7701438", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 301, nombre: "Margot Querales", telefono: "0424-4365192", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 302, nombre: "Rafael Linares", telefono: "0424-4370796", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 303, nombre: "Javier Alvarado", telefono: "0414-4258949", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 304, nombre: "Lismar Coronado", telefono: "0416-5402038", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 305, nombre: "Pablo González", telefono: "0412-3898826", sector: "Valencey", servicio: "Netuno", estado: "pendiente" },
+        { id: 306, nombre: "Francis Barrios", telefono: "0412-9779661", sector: "Valencey", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 307, nombre: "Juan Ortega", telefono: "0424-4046713", sector: "Valencey", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 308, nombre: "Dienifer Martinez", telefono: "0412-7444901", sector: "Valencey", servicio: "Netuno", estado: "pendiente" },
+        { id: 309, nombre: "Danielis Nuñez", telefono: "0424-3516682", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 310, nombre: "Tulio Salas", telefono: "0414-4193360", sector: "Valencey", servicio: "Netuno", estado: "pendiente" },
+        { id: 311, nombre: "Emmanuel Bermúdez", telefono: "0412-9939811", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 312, nombre: "Yeraldin González", telefono: "0412-4962226", sector: "Ciudadela", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 313, nombre: "Morelbis Vargas", telefono: "0414-5852977", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 314, nombre: "Diana Sequera", telefono: "0412-5052078", sector: "Valencey", servicio: "Fibex", estado: "pendiente" },
+        { id: 315, nombre: "Angel Hernández", telefono: "0412-9198230", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 316, nombre: "Lorena Escalona", telefono: "0412-4008506", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 317, nombre: "Darkys González", telefono: "0414-4119260", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 318, nombre: "Luinker Hernández", telefono: "0412-4033408", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 319, nombre: "Marina Hernández", telefono: "0414-4016134", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 320, nombre: "Melva Castillo", telefono: "0416-7748526", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 321, nombre: "Merlys Montoya", telefono: "0414-3481909", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 322, nombre: "Angela Ramirez", telefono: "0412-6779347", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 323, nombre: "Ester Castillo", telefono: "0424-1298763", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 324, nombre: "Dany Arévalo", telefono: "0416-7370956", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 325, nombre: "Wiliam Reyes", telefono: "0412-1835273", sector: "Magallanes", servicio: "Alquilado", estado: "pendiente" },
+        { id: 326, nombre: "Barbara González", telefono: "0412-4652640", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 327, nombre: "Maria Hernández", telefono: "0424-4239035", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 328, nombre: "Dario Ruben", telefono: "0414-4036272", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 329, nombre: "Madiley Olivera", telefono: "0424-4034521", sector: "Magallanes", servicio: "Inter", estado: "pendiente" },
+        { id: 330, nombre: "Carolina Romero", telefono: "0414-4963895", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 331, nombre: "Leomar León", telefono: "0412-5015580", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 332, nombre: "Isis Castillo", telefono: "0416-6422481", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 333, nombre: "Xiomara Gil", telefono: "0412-5012207", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 334, nombre: "Yeremy Arévalo", telefono: "0414-5810627", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 335, nombre: "Alexis Figueredo", telefono: "0412-7840150", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 336, nombre: "Gabriel Acosta", telefono: "0414-1484878", sector: "Magallanes", servicio: "Teranet", estado: "pendiente" },
+        { id: 337, nombre: "María Tegue", telefono: "0412-4639100", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 338, nombre: "Raquel Ríos", telefono: "0412-5019898", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 339, nombre: "Julia Montaño", telefono: "0414-4066503", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 340, nombre: "Ines Hurtado", telefono: "0414-4066503", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 341, nombre: "Andreina Ruis", telefono: "0412-4007651", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 342, nombre: "Yatsuri Galeano", telefono: "0414-5847780", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 343, nombre: "Doris Acosta", telefono: "0424-4136438", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 344, nombre: "Eliezer Salas", telefono: "0412-5791516", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 345, nombre: "Génesis Aguilarte", telefono: "0426-7748265", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 346, nombre: "Norkis Rodríguez", telefono: "0416-4421597", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 347, nombre: "Kelvin Romero", telefono: "0424-4365218", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 348, nombre: "Alberto Anaya", telefono: "0412-4101208", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 349, nombre: "Nancy Hernández", telefono: "0412-6772259", sector: "Magallanes", servicio: "Fines", estado: "pendiente" },
+        { id: 350, nombre: "Danielis Torrecilla", telefono: "0412-0664723", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 351, nombre: "Romelia Bermúdez", telefono: "0412-7170139", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 352, nombre: "Vanessa del Castillo", telefono: "0412-5025947", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 353, nombre: "Ivan González", telefono: "+58 412-4113157", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 354, nombre: "Tauly Verónica", telefono: "+58 412-8569632", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 355, nombre: "Yanina Villanueva", telefono: "+58 412-4110098", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 356, nombre: "Dulce Ramírez", telefono: "+58 414-1424909", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 357, nombre: "Fredi Aguilarte", telefono: "0414-4025645", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 358, nombre: "Jhoana Rodríguez", telefono: "+58 412-4389513", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 359, nombre: "Ashley Herrera", telefono: "+58 412-4551825", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 360, nombre: "Fabián Hernández", telefono: "+58 414-4264267", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 361, nombre: "Victor Moreno", telefono: "+58 424-4007778", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 362, nombre: "Fernando Fuentes", telefono: "+58 412-1398967", sector: "Magallanes", servicio: "Alquilado", estado: "pendiente" },
+        { id: 363, nombre: "Israel Cabrera", telefono: "+58 414-2708255", sector: "Magallanes", servicio: "Alquilado", estado: "pendiente" },
+        { id: 364, nombre: "Héctor Rodríguez", telefono: "+58 424-4154947", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 365, nombre: "Stefany Anaya", telefono: "+58 412-6477204", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 366, nombre: "Nirvana Hernández", telefono: "+58 412-4008064", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 367, nombre: "Jerson Moreno", telefono: "+58 422-0244026", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 368, nombre: "Rosa Ramírez", telefono: "+58 414-4705766", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 369, nombre: "Joselin Hernández", telefono: "+56 9 2704 2763", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 370, nombre: "Inklard Castillo", telefono: "+58 412-8535119", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 371, nombre: "Rosa Castillo", telefono: "+58 424-5233600", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 372, nombre: "Belkis Sosa", telefono: "+58 412-8562884", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 373, nombre: "Zulay Contreras", telefono: "+58 424-4328279", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 374, nombre: "Marielys Peña", telefono: "+58 412-8884597", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 375, nombre: "Yeferson Abreu", telefono: "+58 414-4375269", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 376, nombre: "Naomi Sánchez", telefono: "+52 327 104 3654", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 377, nombre: "Kevin Tarazona", telefono: "+58 424-4414683", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 378, nombre: "Magalys Castañeda", telefono: "+58 422-6366248", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 379, nombre: "Jhosep Ventura", telefono: "+58 424-4211127", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 380, nombre: "Tayso Maña", telefono: "+58 412-3711441", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 381, nombre: "Hicham Arab", telefono: "+58 424-4564516", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 382, nombre: "Guillermo Morales", telefono: "0412-7775411", sector: "Los Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 383, nombre: "Moisés Romero", telefono: "0424-4325032", sector: "Los Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 384, nombre: "Norma Morales", telefono: "0412-4941307", sector: "Los Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 385, nombre: "Antony Vargas", telefono: "0412-5929714", sector: "Los Arales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 386, nombre: "José Aguiar", telefono: "0414-3412361", sector: "Los Arales", servicio: "Fibex", estado: "pendiente" },
+        { id: 387, nombre: "Zoraida Zoler", telefono: "0424-4488336", sector: "Los Arales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 388, nombre: "Yonny Urdaneta", telefono: "0414-3592171", sector: "Columbarriba", servicio: "Fibex", estado: "pendiente" },
+        { id: 389, nombre: "María Juarez", telefono: "0412-4889865", sector: "Columbarriba", servicio: "Fibex", estado: "pendiente" },
+        { id: 390, nombre: "Alida Rivero", telefono: "0424-4372333", sector: "Columbarriba", servicio: "Fibex", estado: "pendiente" },
+        { id: 391, nombre: "Osmel Torres", telefono: "0414-5973468", sector: "Columbarriba", servicio: "Fibex", estado: "pendiente" },
+        { id: 392, nombre: "Yosmeni Gamarra", telefono: "0414-4706265", sector: "Columbarriba", servicio: "Fibex", estado: "pendiente" },
+        { id: 393, nombre: "María Suárez", telefono: "0412-5778854", sector: "Los Jarales", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 394, nombre: "Michell Mendoza", telefono: "0424-3064445", sector: "Los Jarales", servicio: "Inter", estado: "pendiente" },
+        { id: 395, nombre: "Daniel Arraez", telefono: "0412-6783927", sector: "Los Jarales", servicio: "Netuno", estado: "pendiente" },
+        { id: 396, nombre: "Anny Navas", telefono: "0412-9716092", sector: "Los Jarales", servicio: "Netuno", estado: "pendiente" },
+        { id: 397, nombre: "Fermín López", telefono: "0412-4665537", sector: "Los Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 398, nombre: "María Canelón", telefono: "0412-4008080", sector: "Los Jarales", servicio: "Cantv", estado: "pendiente" },
+        { id: 399, nombre: "Odalys Angulo", telefono: "0412-0517888", sector: "Los Jarales", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 400, nombre: "Dayana Arraes", telefono: "0426-3484533", sector: "Los Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 401, nombre: "Rosmira Obispo", telefono: "0412-0353510", sector: "Los Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 402, nombre: "José Rojas", telefono: "0424-4446310", sector: "Los Jarales", servicio: "Fibranet", estado: "pendiente" },
+        { id: 403, nombre: "Yusmary Peña", telefono: "+58 424-4513216", sector: "Los Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 404, nombre: "Javier Araujo", telefono: "0426-9511485", sector: "Los Jarales", servicio: "Netuno", estado: "pendiente" },
+        { id: 405, nombre: "Angelica Vargas", telefono: "0424-4247747", sector: "Los Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 406, nombre: "Jaqueline Carbonel", telefono: "0412-5793161", sector: "Los Jarales", servicio: "Cantv", estado: "pendiente" },
+        { id: 407, nombre: "Doriana García", telefono: "0424-3019780", sector: "Los Jarales", servicio: "Netuno", estado: "pendiente" },
+        { id: 408, nombre: "Sandra Corral", telefono: "0414-4334929", sector: "Los Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 409, nombre: "Victor Sandoval", telefono: "0424-4566033", sector: "Los Jarales", servicio: "Cantv", estado: "pendiente" },
+        { id: 410, nombre: "Ester García", telefono: "0414-4402693", sector: "Los Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 411, nombre: "Cesar Romero", telefono: "0414-4215747", sector: "Los Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 412, nombre: "Rainiel Ramírez", telefono: "+56 9 5458 7995", sector: "Los Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 413, nombre: "Osneiber Rojas", telefono: "+58 412-0827712", sector: "Los Jarales", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 414, nombre: "Gabriela Rocha", telefono: "0414-4324961", sector: "Villanueva", servicio: "Netuno", estado: "pendiente" },
+        { id: 415, nombre: "Erick Herrera", telefono: "0412-7179523", sector: "Campo Solo", servicio: "Netuno", estado: "pendiente" },
+        { id: 416, nombre: "Lenny Urbano", telefono: "0414-5976515", sector: "Campo Solo", servicio: "Fibex", estado: "pendiente" },
+        { id: 417, nombre: "Yesenia Días", telefono: "0424-4102177", sector: "Campo Solo", servicio: "Fibex", estado: "pendiente" },
+        { id: 418, nombre: "Anatolio Ortiz", telefono: "0414-4035445", sector: "Campo Solo", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 419, nombre: "Romelia Monserrat", telefono: "0412-4128211", sector: "Campo Solo", servicio: "Inter", estado: "pendiente" },
+        { id: 420, nombre: "Mileidy Pérez", telefono: "0412-9952225", sector: "Campo Solo", servicio: "Netuno", estado: "pendiente" },
+        { id: 421, nombre: "Gloria Dayana", telefono: "0424-4968334", sector: "Campo Solo", servicio: "Inter", estado: "pendiente" },
+        { id: 422, nombre: "Gloria Lugo", telefono: "0412-4907038", sector: "Campo Solo", servicio: "Netuno", estado: "pendiente" },
+        { id: 423, nombre: "Rosiris Paredes", telefono: "0412-4911607", sector: "Campo Solo", servicio: "Fibex", estado: "pendiente" },
+        { id: 424, nombre: "Daniel Berbecia", telefono: "0412-7178435", sector: "Campo Solo", servicio: "Fibex", estado: "pendiente" },
+        { id: 425, nombre: "Leonardo García", telefono: "0414-0407364", sector: "Campo Solo", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 426, nombre: "Dionel Martinez", telefono: "0412-7434126", sector: "Campo Solo", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 427, nombre: "Isaac Martinez", telefono: "0412-6475721", sector: "Campo Solo", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 428, nombre: "José Ojeda", telefono: "0424-4962464", sector: "Campo Solo", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 429, nombre: "Grisel Escalona", telefono: "0412-1438841", sector: "Campo Solo", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 430, nombre: "Luisana Zabaleta", telefono: "0414-4700521", sector: "Campo Solo", servicio: "Fibex", estado: "pendiente" },
+        { id: 431, nombre: "Diego Carballo", telefono: "0412-5017183", sector: "Campo Solo", servicio: "Fibex", estado: "pendiente" },
+        { id: 432, nombre: "Adriana Urtado", telefono: "0414-9498136", sector: "Villanueva", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 433, nombre: "Soreli Medina", telefono: "0412-5312835", sector: "Campo Solo", servicio: "Fibex", estado: "pendiente" },
+        { id: 434, nombre: "Greidi Perez", telefono: "0414-5848702", sector: "Campo Solo", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 435, nombre: "Carlos Perez", telefono: "0412-8507439", sector: "Campo Solo", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 436, nombre: "Juliana Guillen", telefono: "0424-4122185", sector: "Campo Solo", servicio: "Fonet", estado: "pendiente" },
+        { id: 437, nombre: "Albanis Ríos", telefono: "0414-4145749", sector: "Campo Solo", servicio: "Fonet", estado: "pendiente" },
+        { id: 438, nombre: "Blanca Rojas", telefono: "0414-4332845", sector: "Campo Solo", servicio: "Fonet", estado: "pendiente" },
+        { id: 439, nombre: "Ricardo Gil", telefono: "0412-897536", sector: "Campo Solo", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 440, nombre: "Jesus Rodríguez", telefono: "0412-3654822", sector: "Campo Solo", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 441, nombre: "Carmen Jiménez", telefono: "0412-4006974", sector: "Campo Solo", servicio: "Netuno", estado: "pendiente" },
+        { id: 442, nombre: "Lourdes Rivas", telefono: "0412-4927082", sector: "Campo Solo", servicio: "Inter", estado: "pendiente" },
+        { id: 443, nombre: "Julio Martines", telefono: "0412-4600905", sector: "Campo Solo", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 444, nombre: "Andreina Solano", telefono: "0424-5233600", sector: "Campo Solo", servicio: "Netuno", estado: "pendiente" },
+
+        // --- CLIENTES DE 414-4393845 ---
+        { id: 445, nombre: "Diver Morillo", telefono: "0412-4305864", sector: "Valencei", servicio: "Netuno", estado: "pendiente" },
+        { id: 446, nombre: "Estefani Herrero", telefono: "0412-8305017", sector: "Valencei", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 447, nombre: "Valentina Días", telefono: "0412-9031240", sector: "Valencei", servicio: "Netuno", estado: "pendiente" },
+        { id: 448, nombre: "Carlos Olivo", telefono: "0412-8898663", sector: "Valencei", servicio: "Fibex", estado: "pendiente" },
+        { id: 449, nombre: "Kelvis Lugo", telefono: "0424-4328870", sector: "Valencei", servicio: "Fibranet", estado: "pendiente" },
+        { id: 450, nombre: "Mayelin Prado", telefono: "0414-5912386", sector: "Valencei", servicio: "Fibex", estado: "pendiente" },
+        { id: 451, nombre: "Joaquín Caballero", telefono: "0412-1503871", sector: "Valencei", servicio: "Fibex", estado: "pendiente" },
+        { id: 452, nombre: "Gisel García", telefono: "0414-4347355", sector: "Valencei", servicio: "Netuno", estado: "pendiente" },
+        { id: 453, nombre: "Napoleón Bordones", telefono: "0424-4583823", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 454, nombre: "Héctor Piña", telefono: "0412-8529593", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 455, nombre: "Gabriel Cuitiño", telefono: "0424-4403033", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 456, nombre: "Vanessa Rodríguez", telefono: "0424-4248277", sector: "Sin sector", servicio: "Ninfuno", estado: "pendiente" },
+        { id: 457, nombre: "Victor Espinoze", telefono: "0424-4318357", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 458, nombre: "Victor González", telefono: "0414-5911781", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 459, nombre: "Yuliandri Cazón", telefono: "0414-4201668", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 460, nombre: "Socorro Bordones", telefono: "0424-4197528", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 461, nombre: "Andri de Ronaldo", telefono: "0414-5808064", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 462, nombre: "Miguel Cabello", telefono: "0424-4438335", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 463, nombre: "Carla de Marquez", telefono: "0412-5012232", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 464, nombre: "Yosber Margarita", telefono: "0414-9499951", sector: "Magallanes", servicio: "Teranet", estado: "pendiente" },
+        { id: 465, nombre: "Anabel Torres", telefono: "0424-5737653", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 466, nombre: "Andreina Carta", telefono: "0414-9414962", sector: "Magalanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 467, nombre: "Norca Orellana", telefono: "0424-3126752", sector: "Magallanes", servicio: "Fibranet", estado: "pendiente" },
+        { id: 468, nombre: "Milagro Escobar", telefono: "0424-4559614", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 469, nombre: "Migdalia Quintero", telefono: "0424-4321873", sector: "Magallanes", servicio: "Fibranet", estado: "pendiente" },
+        { id: 470, nombre: "María Perez", telefono: "0412-4111604", sector: "Magallanes", servicio: "Fibex", estado: "pendiente" },
+        { id: 471, nombre: "Julio Villegas", telefono: "0424-3674721", sector: "Magallanes", servicio: "Fibranet", estado: "pendiente" },
+        { id: 472, nombre: "Jacqueline Osorio", telefono: "0414-5956830", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 473, nombre: "Luinker Hernandez", telefono: "0424-4197464", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 474, nombre: "Mardelis Urbano", telefono: "0424-4985318", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 475, nombre: "Mileidy Torres", telefono: "0424-4346438", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 476, nombre: "María Córdoba", telefono: "0424-4566692", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 477, nombre: "Yilfreidy Hernández", telefono: "0424-4332192", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 478, nombre: "Mardelin Hurvano", telefono: "0424-4985318", sector: "Magallanes", servicio: "ne1", estado: "pendiente" },
+        { id: 479, nombre: "Steven Medina", telefono: "0412-7171545", sector: "Valle Verde", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 480, nombre: "Angelis Castillo", telefono: "0412-9708365", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 481, nombre: "Wilker González", telefono: "0422-5899979", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 482, nombre: "Salvador Rodríguez", telefono: "0424-4126546", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 483, nombre: "Katy Cabarcas", telefono: "0424-4395572", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 484, nombre: "Santiago Cabañas", telefono: "0412-8646757", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 485, nombre: "Angelo Martines", telefono: "0424-4491240", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 486, nombre: "José Medina", telefono: "0412-4572427", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 487, nombre: "Jorge Soler", telefono: "0424-1897398", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 488, nombre: "Jhoender Silva", telefono: "0412-4332450", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 489, nombre: "Sergio Cardenas", telefono: "+58 412-8342795", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 490, nombre: "Sebastián Lopez", telefono: "412-7262914", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 491, nombre: "Samuel Salas", telefono: "0424-3051349", sector: "Magallanes", servicio: "Fibranet", estado: "pendiente" },
+        { id: 492, nombre: "Miguel Clemente", telefono: "0412-4516365", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 493, nombre: "Luis Oliveros", telefono: "0414-1219745", sector: "Magallanes", servicio: "Inter", estado: "pendiente" },
+        { id: 494, nombre: "Josué Cacua", telefono: "+58 424-1633085", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 495, nombre: "Jehonael Rodrigues", telefono: "0412-2619689", sector: "Magallanes", servicio: "Netuno", estado: "pendiente" },
+        { id: 496, nombre: "Carlos Alvarez", telefono: "0422-8335936", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 497, nombre: "Leidy Bazardo", telefono: "0424-4265196", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 498, nombre: "Carlos Aldama", telefono: "0422-3636309", sector: "Magallanes", servicio: "Fibranet", estado: "pendiente" },
+        { id: 499, nombre: "Mariana Alvarado", telefono: "0412-0309704", sector: "Magallanes", servicio: "Inter", estado: "pendiente" },
+        { id: 500, nombre: "Keila Gonzales", telefono: "0424-4186960", sector: "Magallanes", servicio: "Sin servicio", estado: "pendiente" },
+        { id: 501, nombre: "Gustavo Palencia", telefono: "0414-4995840", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 502, nombre: "Ronny Quevedo", telefono: "0424-4737584", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 503, nombre: "Enrrique Castro", telefono: "0412-8885258", sector: "Magallanes", servicio: "Inter", estado: "pendiente" },
+        { id: 504, nombre: "Carlos Perez", telefono: "0412-8932006", sector: "Magallanes", servicio: "Inter", estado: "pendiente" },
+        { id: 505, nombre: "Kike Garcia", telefono: "0412-0267506", sector: "Magallanes", servicio: "Cantv", estado: "pendiente" },
+        { id: 506, nombre: "Mariangel Garcia", telefono: "0412-41111669", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 507, nombre: "Luismaris Rivas", telefono: "0412-7479348", sector: "Magallanes", servicio: "Fibranet", estado: "pendiente" },
+        { id: 508, nombre: "Jetzaly Rivas", telefono: "0412-0652486", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 509, nombre: "Junior Caldera", telefono: "0424-4715689", sector: "Magallanes", servicio: "Tecnoven", estado: "pendiente" },
+        { id: 510, nombre: "Carla Martines", telefono: "0412-4006974", sector: "Magallanes", servicio: "Telecom", estado: "pendiente" },
+        { id: 511, nombre: "Andreina González", telefono: "0414-4089665", sector: "Los Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 512, nombre: "Orangel Mota", telefono: "0424-4434709", sector: "Los Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 513, nombre: "Lourdes Terrero", telefono: "0412-6732295", sector: "Los Jarales", servicio: "Fibex", estado: "pendiente" },
+        { id: 514, nombre: "Daniel Lopez", telefono: "0424-4743199", sector: "Jarales", servicio: "Netuno", estado: "pendiente" },
+        { id: 515, nombre: "Julio Tovar", telefono: "0414-5944253", sector: "Jarales", servicio: "Netuno", estado: "pendiente" },
+        { id: 516, nombre: "Daniel Cabrera", telefono: "0412-4573046", sector: "Jarales", servicio: "Netuno", estado: "pendiente" },
+        { id: 517, nombre: "David Carreño", telefono: "0412-4446063", sector: "Jarales", servicio: "Netuno", estado: "pendiente" },
+        { id: 518, nombre: "Wladimir Medina", telefono: "412-4232200", sector: "Jarales", servicio: "Netuno", estado: "pendiente" },
+        { id: 519, nombre: "Reinaldo Días", telefono: "+58 414-4338412", sector: "Jarales", servicio: "Netuno", estado: "pendiente" },
+        { id: 520, nombre: "Ronald Sánchez", telefono: "0412-4109030", sector: "Paraíso", servicio: "Netuno", estado: "pendiente" },
+        { id: 521, nombre: "Luisa Guedez", telefono: "0424-4145243", sector: "Paraíso", servicio: "Sin servicio", estado: "pendiente" }
     ];
 
     // ============================================================
-    // 2. VARIABLES GLOBALES
+    // 2. FUNCIONES DEL PANEL
     // ============================================================
 
     let currentPage = 1;
-    const rowsPerPage = 10;
+    const rowsPerPage = 15;
     let filteredClientes = [...clientes];
 
-    // ============================================================
-    // 3. FUNCIONES PRINCIPALES
-    // ============================================================
+    // --- Generar enlace del formulario para cada cliente ---
+    function generarEnlaceCliente(cliente) {
+        const params = new URLSearchParams({
+            nombre: cliente.nombre,
+            telefono: cliente.telefono,
+            sector: cliente.sector,
+            servicio: cliente.servicio
+        });
+        return `${enlaceBase}?${params.toString()}`;
+    }
 
+    // --- Generar mensaje personalizado ---
+    function generarMensaje(cliente) {
+        const nombre = cliente.nombre.split(' ')[0];
+        const enlace = generarEnlaceCliente(cliente);
+        return `*¡${nombre} llegó el momento de cambiar!*
+
+En el mes de papá y del mundial te ponemos a ganar.
+
+Con la factura de tu servicio de Internet actual te damos la bienvenida a lo grande.
+
+Activando uno de estos planes tendrás instalación *gratis* (ONT estándar + tu router) o 75% de descuento en nuestra full equipo (ONT con WiFi 6 Mesh lista para navegar).
+
+Además disfrutas del mes de papá y del mundial sin más nada que pagar.
+
+Y para demostrarte lo mucho que valoramos tu decisión de cambiar, Julio y Agosto te sale a la mitad.
+
+*¡Llegó tu momento de cambiar!*
+
+📍 Ubicación de la tienda:
+https://share.google/E6tdLCtQ8FOjMWg8i
+
+✅ SÍ - Acepto la promoción
+👉 ${enlace} 👈
+(CAMBIATE YA)
+
+*¡Vente con nosotros!*
+
+Listos para darte la bienvenida...`;
+    }
+
+    // --- Renderizar tabla ---
     function renderTable() {
         const start = (currentPage - 1) * rowsPerPage;
         const end = start + rowsPerPage;
@@ -504,11 +1006,11 @@
                     <td><span class="badge ${estadoBadge}">${estadoText}</span></td>
                     <td>
                         <div class="actions">
-                            <button class="btn-wsp" onclick="enviarWhatsApp(${c.id})" title="Enviar por WhatsApp">📱</button>
-                            <button class="btn-sms" onclick="enviarSMS(${c.id})" title="Enviar por SMS">✉️</button>
-                            <button class="btn-email" onclick="enviarEmail(${c.id})" title="Enviar por Correo">📧</button>
+                            <button class="btn-wsp" onclick="enviarWhatsApp(${c.id})" title="WhatsApp">📱</button>
+                            <button class="btn-sms" onclick="enviarSMS(${c.id})" title="SMS">✉️</button>
+                            <button class="btn-email" onclick="enviarEmail(${c.id})" title="Correo">📧</button>
                             <button class="btn-llamar" onclick="llamarCliente(${c.id})" title="Llamar">📞</button>
-                            <button class="btn-aceptar" onclick="marcarAceptado(${c.id})" title="Marcar como aceptó">✅</button>
+                            <button class="btn-aceptar" onclick="marcarAceptado(${c.id})" title="Aceptó">✅</button>
                         </div>
                     </td>
                 </tr>
@@ -519,16 +1021,23 @@
         updateStats();
     }
 
+    // --- Badge por servicio ---
     function getBadgeClass(servicio) {
         const s = servicio.toLowerCase();
         if (s.includes('sin') || s.includes('ninguno') || s.includes('no tiene') || s === '') return 'badge-sin';
-        if (s.includes('netuno') || s.includes('nep') || s.includes('net 1')) return 'badge-netuno';
+        if (s.includes('netuno') || s.includes('nep')) return 'badge-netuno';
         if (s.includes('tecno') || s.includes('texno')) return 'badge-tecnoven';
         if (s.includes('teranet') || s.includes('tera')) return 'badge-teranet';
         if (s.includes('cantv') || s.includes('cante')) return 'badge-cantv';
-        return 'badge-pendiente';
+        if (s.includes('fibranet') || s.includes('fibra')) return 'badge-fibranet';
+        if (s.includes('telecom') || s.includes('fonet') || s.includes('fonex')) return 'badge-telecom';
+        if (s.includes('cdm')) return 'badge-cdm';
+        if (s.includes('fibex')) return 'badge-fibex';
+        if (s.includes('inter')) return 'badge-inter';
+        return 'badge-otro';
     }
 
+    // --- Paginación ---
     function updatePagination() {
         const total = filteredClientes.length;
         const totalPages = Math.ceil(total / rowsPerPage);
@@ -553,6 +1062,7 @@
         renderTable();
     }
 
+    // --- Estadísticas ---
     function updateStats() {
         const total = clientes.length;
         const sin = clientes.filter(c => c.servicio.toLowerCase().includes('sin') || c.servicio.toLowerCase().includes('ninguno') || c.servicio.toLowerCase().includes('no tiene') || c.servicio === '').length;
@@ -565,6 +1075,7 @@
         document.getElementById('contactados').textContent = contactados;
     }
 
+    // --- Filtros ---
     function filterTable() {
         const search = document.getElementById('searchInput').value.toLowerCase();
         const servicio = document.getElementById('filterServicio').value;
@@ -576,7 +1087,7 @@
                                c.sector.toLowerCase().includes(search);
 
             let matchServicio = true;
-            if (servicio === 'sin') matchServicio = c.servicio.toLowerCase().includes('sin') || c.servicio.toLowerCase().includes('ninguno') || c.servicio.toLowerCase().includes('no tiene') || c.servicio === '';
+            if (servicio === 'sin') matchServicio = c.servicio.toLowerCase().includes('sin') || c.servicio === '';
             else if (servicio === 'netuno') matchServicio = c.servicio.toLowerCase().includes('netuno') || c.servicio.toLowerCase().includes('nep');
             else if (servicio === 'tecnoven') matchServicio = c.servicio.toLowerCase().includes('tecno') || c.servicio.toLowerCase().includes('texno');
             else if (servicio === 'teranet') matchServicio = c.servicio.toLowerCase().includes('teranet') || c.servicio.toLowerCase().includes('tera');
@@ -584,7 +1095,9 @@
             else if (servicio === 'fibranet') matchServicio = c.servicio.toLowerCase().includes('fibranet') || c.servicio.toLowerCase().includes('fibra');
             else if (servicio === 'telecom') matchServicio = c.servicio.toLowerCase().includes('telecom') || c.servicio.toLowerCase().includes('fonet') || c.servicio.toLowerCase().includes('fonex');
             else if (servicio === 'cdm') matchServicio = c.servicio.toLowerCase().includes('cdm');
-            else if (servicio === 'otro') matchServicio = !c.servicio.toLowerCase().includes('sin') && !c.servicio.toLowerCase().includes('ninguno') && !c.servicio.toLowerCase().includes('no tiene') && c.servicio !== '' && !c.servicio.toLowerCase().includes('netuno') && !c.servicio.toLowerCase().includes('nep') && !c.servicio.toLowerCase().includes('tecno') && !c.servicio.toLowerCase().includes('texno') && !c.servicio.toLowerCase().includes('teranet') && !c.servicio.toLowerCase().includes('cantv') && !c.servicio.toLowerCase().includes('cante') && !c.servicio.toLowerCase().includes('fibranet') && !c.servicio.toLowerCase().includes('fibra') && !c.servicio.toLowerCase().includes('telecom') && !c.servicio.toLowerCase().includes('fonet') && !c.servicio.toLowerCase().includes('cdm');
+            else if (servicio === 'fibex') matchServicio = c.servicio.toLowerCase().includes('fibex');
+            else if (servicio === 'inter') matchServicio = c.servicio.toLowerCase().includes('inter');
+            else if (servicio === 'otro') matchServicio = !c.servicio.toLowerCase().includes('sin') && c.servicio !== '' && !c.servicio.toLowerCase().includes('netuno') && !c.servicio.toLowerCase().includes('nep') && !c.servicio.toLowerCase().includes('tecno') && !c.servicio.toLowerCase().includes('texno') && !c.servicio.toLowerCase().includes('teranet') && !c.servicio.toLowerCase().includes('cantv') && !c.servicio.toLowerCase().includes('cante') && !c.servicio.toLowerCase().includes('fibranet') && !c.servicio.toLowerCase().includes('telecom') && !c.servicio.toLowerCase().includes('fonet') && !c.servicio.toLowerCase().includes('cdm') && !c.servicio.toLowerCase().includes('fibex') && !c.servicio.toLowerCase().includes('inter');
 
             let matchEstado = true;
             if (estado === 'pendiente') matchEstado = c.estado === 'pendiente';
@@ -615,48 +1128,11 @@
     }
 
     // ============================================================
-    // 4. ACCIONES DE CLIENTE
+    // 3. ACCIONES DE CLIENTE
     // ============================================================
 
     function getClienteById(id) {
         return clientes.find(c => c.id === id);
-    }
-
-    function generarMensaje(cliente) {
-        const nombre = cliente.nombre.split(' ')[0];
-        const enlaceFormulario = `https://tusuario.github.io/fibex-formulario/?nombre=${encodeURIComponent(cliente.nombre)}&telefono=${encodeURIComponent(cliente.telefono)}&sector=${encodeURIComponent(cliente.sector)}&servicio=${encodeURIComponent(cliente.servicio)}`;
-
-        const mensaje = `¡*${nombre} llegó el momento de cambiar!*
-
-En el mes de papá y del mundial te ponemos a ganar.
-
-Con la factura de tu servicio de Internet actual te damos la bienvenida a lo grande.
-
-Activando uno de estos planes tendrás instalación *gratis* (ONT estándar + tu router) o 75% de descuento en nuestra full equipo (ONT con WiFi 6 Mesh lista para navegar).
-
-Además disfrutas del mes de papá y del mundial sin más nada que pagar.
-
-Y para demostrarte lo mucho que valoramos tu decisión de cambiar, Julio y Agosto te sale a la mitad.
-
-*¡Llegó tu momento de cambiar!*
-
-📶 *NUESTROS PLANES*
-
-XFULL: 1.5 GB → $55 + IVA | Club-Fibex Platino, Crédito $80, Asistencia Médica, 97 Canales
-FULL: 800~1 GB → $45 + IVA | Club-Fibex Oro, Doble velocidad 6 meses, Crédito $70, Asistencia Médica, 97 Canales
-FIBEX TELECOM: Internet + TV + Club-Fibex + Seguro RAC/CRV
-
-📍 Ubicación de la tienda:
-https://share.google/E6tdLCtQ8FOjMWg8i
-
-✅ *SÍ - Acepto la promoción*
-${enlaceFormulario}
-
-*¡Vente con nosotros!*
-
-Listos para darte la bienvenida...`;
-
-        return mensaje;
     }
 
     function enviarWhatsApp(id) {
@@ -664,8 +1140,7 @@ Listos para darte la bienvenida...`;
         if (!cliente) return;
         const mensaje = generarMensaje(cliente);
         const telefono = cliente.telefono.replace(/[^0-9+]/g, '');
-        const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
-        window.open(url, '_blank');
+        window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`, '_blank');
         cliente.estado = 'contactado';
         renderTable();
         showToast(`📱 Mensaje enviado a ${cliente.nombre}`);
@@ -676,8 +1151,7 @@ Listos para darte la bienvenida...`;
         if (!cliente) return;
         const mensaje = generarMensaje(cliente).replace(/\*/g, '').replace(/_/g, '');
         const telefono = cliente.telefono.replace(/[^0-9+]/g, '');
-        const url = `sms:${telefono}?body=${encodeURIComponent(mensaje)}`;
-        window.open(url, '_blank');
+        window.open(`sms:${telefono}?body=${encodeURIComponent(mensaje)}`, '_blank');
         cliente.estado = 'contactado';
         renderTable();
         showToast(`✉️ SMS enviado a ${cliente.nombre}`);
@@ -687,9 +1161,7 @@ Listos para darte la bienvenida...`;
         const cliente = getClienteById(id);
         if (!cliente) return;
         const mensaje = generarMensaje(cliente).replace(/\*/g, '').replace(/_/g, '');
-        const subject = `Fibex - Oferta especial para ${cliente.nombre}`;
-        const url = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mensaje)}`;
-        window.open(url, '_blank');
+        window.open(`mailto:?subject=Fibex - Oferta especial para ${cliente.nombre}&body=${encodeURIComponent(mensaje)}`, '_blank');
         cliente.estado = 'contactado';
         renderTable();
         showToast(`📧 Correo enviado a ${cliente.nombre}`);
@@ -723,9 +1195,7 @@ Empresa actual: ${cliente.servicio}
 
 🚀 Acción sugerida: Contactar al cliente para formalizar el cambio.`;
 
-        const mailto = `mailto:tromp.admicc14@gmail.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-        window.open(mailto, '_blank');
-
+        window.open(`mailto:${correoNotificacion}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`, '_blank');
         renderTable();
         showToast(`✅ ${cliente.nombre} marcado como aceptó. Notificación enviada.`);
     }
@@ -766,12 +1236,11 @@ Empresa actual: ${cliente.servicio}
         link.href = URL.createObjectURL(blob);
         link.download = `clientes_aceptados_${new Date().toISOString().slice(0,10)}.csv`;
         link.click();
-
-        showToast(`📥 Exportados ${aceptados.length} clientes aceptados`);
+        showToast(`📥 Exportados ${aceptados.length} clientes`);
     }
 
     // ============================================================
-    // 5. TOAST NOTIFICACIÓN
+    // 4. TOAST
     // ============================================================
 
     function showToast(message, type = 'success') {
@@ -786,13 +1255,14 @@ Empresa actual: ${cliente.servicio}
     }
 
     // ============================================================
-    // 6. INICIALIZAR
+    // 5. INICIALIZAR
     // ============================================================
 
     renderTable();
-
-    console.log('🚀 Panel de Campaña Fibex cargado correctamente');
-    console.log(`📊 Total de clientes: ${clientes.length}`);
+    console.log('🚀 Panel Fibex cargado');
+    console.log(`📊 Total: ${clientes.length} clientes`);
+    console.log(`🔗 Enlace base: ${enlaceBase}`);
+    console.log(`📧 Notificaciones: ${correoNotificacion}`);
 </script>
 
 </body>
